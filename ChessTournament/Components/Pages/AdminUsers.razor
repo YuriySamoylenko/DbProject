@@ -1,0 +1,126 @@
+﻿@page "/admin/users"
+@rendermode InteractiveServer
+@using ChessTournament.Data
+@using ChessTournament.Entities
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.EntityFrameworkCore
+@attribute [Authorize(Roles = "Admin")]
+@inject IDbContextFactory<AppDbContext> DbFactory
+
+<h3>Управління користувачами (Адміністратор)</h3>
+
+@if (!string.IsNullOrEmpty(statusMessage))
+{
+    <div class="alert alert-success">@statusMessage</div>
+}
+
+@if (users == null)
+{
+    <p><em>Завантаження користувачів...</em></p>
+}
+else
+{
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Ім'я та Прізвище</th>
+                <th>Email</th>
+                <th>Роль</th>
+                <th>Рейтинг ELO</th>
+                <th>Дія</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var u in users)
+            {
+                playersByUserId.TryGetValue(u.Id, out var player);
+                <tr>
+                    <td>@u.Id</td>
+                    <td>@u.FirstName @u.LastName</td>
+                    <td>@u.Email</td>
+                    <td>
+                        <select class="form-select form-select-sm" style="width: 150px;"
+                                value="@u.RoleId"
+                                @onchange="e => UpdateRole(u.Id, byte.Parse(e.Value!.ToString()!))">
+                            @foreach (var r in roles)
+                            {
+                                <option value="@r.Id">@r.Name</option>
+                            }
+                        </select>
+                    </td>
+                    <td>
+                        @if (player != null)
+                        {
+                            <div class="input-group input-group-sm" style="width: 150px;">
+                                <input type="number" class="form-control" @bind="player.CurrentRating" />
+                                <button class="btn btn-outline-primary" @onclick="() => UpdateRating(player.Id, player.CurrentRating)">OK</button>
+                            </div>
+                        }
+                        else
+                        {
+                            <span class="text-muted small">Не гравець</span>
+                        }
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-danger" @onclick="() => DeleteUser(u.Id)">Видалити</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<UserAccount>? users;
+    private List<Role> roles = [];
+    private Dictionary<uint, Player> playersByUserId = [];
+    private string? statusMessage;
+
+    protected override async Task OnInitializedAsync() => await LoadData();
+
+    private async Task LoadData()
+    {
+        using var db = await DbFactory.CreateDbContextAsync();
+        roles = await db.Roles.ToListAsync();
+        users = await db.UserAccounts.Include(u => u.Role).OrderBy(u => u.Id).ToListAsync();
+        var players = await db.Players.ToListAsync();
+        playersByUserId = players.ToDictionary(p => p.UserId);
+    }
+
+    private async Task UpdateRole(uint userId, byte newRoleId)
+    {
+        using var db = await DbFactory.CreateDbContextAsync();
+        var user = await db.UserAccounts.FindAsync(userId);
+        if (user == null) return;
+
+        user.RoleId = newRoleId;
+        await db.SaveChangesAsync();
+        statusMessage = $"Роль користувача #{userId} оновлено.";
+        await LoadData();
+    }
+
+    private async Task UpdateRating(uint playerId, decimal newRating)
+    {
+        using var db = await DbFactory.CreateDbContextAsync();
+        var player = await db.Players.FindAsync(playerId);
+        if (player == null) return;
+
+        player.CurrentRating = newRating;
+        await db.SaveChangesAsync();
+        statusMessage = $"Рейтинг гравця #{playerId} оновлено до {newRating:F0}.";
+        await LoadData();
+    }
+
+    private async Task DeleteUser(uint userId)
+    {
+        using var db = await DbFactory.CreateDbContextAsync();
+        var user = await db.UserAccounts.FindAsync(userId);
+        if (user == null) return;
+
+        db.UserAccounts.Remove(user);
+        await db.SaveChangesAsync();
+        statusMessage = $"Користувача #{userId} видалено.";
+        await LoadData();
+    }
+}

@@ -1,0 +1,103 @@
+﻿@page "/tournaments"
+@rendermode InteractiveServer
+@using ChessTournament.Data
+@using ChessTournament.Entities
+@using Microsoft.AspNetCore.Components.Authorization
+@using Microsoft.EntityFrameworkCore
+@inject IDbContextFactory<AppDbContext> DbFactory
+
+<h3>Турніри</h3>
+
+<AuthorizeView Roles="Admin" Context="authContext">
+    <div class="card mb-4 p-3">
+        <h5>Додати новий турнір</h5>
+        <EditForm Model="newTournament" OnValidSubmit="AddTournament">
+            <DataAnnotationsValidator />
+            <div class="row g-2 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label small">Назва</label>
+                    <InputText class="form-control" @bind-Value="newTournament.Name" placeholder="Назва турніру" />
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small">Рівень</label>
+                    <InputSelect class="form-select" @bind-Value="newTournament.Level">
+                        <option value="District">District</option>
+                        <option value="Local">Local</option>
+                        <option value="Regional">Regional</option>
+                        <option value="National">National</option>
+                        <option value="International">International</option>
+                    </InputSelect>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small">Періодичність</label>
+                    <InputSelect class="form-select" @bind-Value="newTournament.Periodicity">
+                        <option value="One-time">One-time</option>
+                        <option value="Monthly">Monthly</option>
+                        <option value="Quarterly">Quarterly</option>
+                        <option value="Yearly">Yearly</option>
+                    </InputSelect>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small">Початок</label>
+                    <InputDate class="form-control" @bind-Value="newTournament.StartDate" />
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label small">Завершення</label>
+                    <InputDate class="form-control" @bind-Value="newTournament.EndDate" />
+                </div>
+                <div class="col-md-1">
+                    <button type="submit" class="btn btn-success w-100">+</button>
+                </div>
+            </div>
+        </EditForm>
+    </div>
+</AuthorizeView>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Назва</th>
+            <th>Рівень</th>
+            <th>Періодичність</th>
+            <th>Дати проведення</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (tournaments != null)
+        {
+            @foreach (var t in tournaments)
+            {
+                <tr>
+                    <td>
+                        <a href="/tournaments/@t.Id" class="fw-bold text-decoration-none">@t.Name</a>
+                    </td>
+                    <td><span class="badge bg-info text-dark">@t.Level</span></td>
+                    <td>@t.Periodicity</td>
+                    <td>@t.StartDate.ToShortDateString() – @t.EndDate.ToShortDateString()</td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+
+@code {
+    private List<Tournament>? tournaments;
+    private Tournament newTournament = new();
+
+    protected override async Task OnInitializedAsync() => await LoadTournaments();
+
+    private async Task LoadTournaments()
+    {
+        using var db = await DbFactory.CreateDbContextAsync();
+        tournaments = await db.Tournaments.OrderByDescending(t => t.StartDate).ToListAsync();
+    }
+
+    private async Task AddTournament()
+    {
+        using var db = await DbFactory.CreateDbContextAsync();
+        db.Tournaments.Add(newTournament);
+        await db.SaveChangesAsync();
+        newTournament = new();
+        await LoadTournaments();
+    }
+}

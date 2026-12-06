@@ -1,0 +1,972 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DirectedGraph DataVirtualized="True" GraphDirection="TopToBottom" Layout="Sugiyama" ZoomLevel="-1" xmlns="http://schemas.microsoft.com/vs/2009/dgml">
+  <Nodes>
+    <Node Id="(@1 @3 @12 @65)" Category="CodeSchema_Property" Bounds="192.915529112032,-800.829949002992,112.092394787382,25" CodeSchemaProperty_IsPrivate="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="DbFactory" />
+    <Node Id="(@1 @3 @12 Member=completedMatches)" Category="CodeSchema_Field" Bounds="24.7055278015168,-800.829949002993,138.21,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="completedMatches" />
+    <Node Id="(@1 @3 @12 Member=totalPlayers)" Category="CodeSchema_Field" Bounds="24.7055455398591,-856.790063774949,98.26,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="totalPlayers" />
+    <Node Id="(@1 @3 @12 Member=totalTournaments)" Category="CodeSchema_Field" Bounds="152.965556742353,-856.790049002993,129.746666666667,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="totalTournaments" />
+    <Node Id="(@1 @3 @14 @50)" Category="CodeSchema_Method" Bounds="252.472629531761,111.077466226456,102.98,25.96" CodeSchemaProperty_IsConstructor="True" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsSpecialName="True" DelayedCrossGroupLinksState="Fetched" Label="Leaderboard" />
+    <Node Id="(@1 @3 @14 @65)" Category="CodeSchema_Property" Bounds="148.056087947865,167.037569676247,112.092394787382,25" CodeSchemaProperty_IsPrivate="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="DbFactory" />
+    <Node Id="(@1 @3 @16 @50)" Category="CodeSchema_Method" Bounds="459.791745830751,115.636666878472,65.4433333333334,25.96" CodeSchemaProperty_IsConstructor="True" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsSpecialName="True" DelayedCrossGroupLinksState="Fetched" Label="Login" />
+    <Node Id="(@1 @3 @16 Member=Nav)" Category="CodeSchema_Property" Bounds="459.791696015362,171.596770839475,79.2790614540481,25" CodeSchemaProperty_IsPrivate="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Nav" />
+    <Node Id="(@1 @3 @16 Member=hasError)" Category="CodeSchema_Field" Bounds="555.234962790386,115.636666878472,80.6100000000001,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="hasError" />
+    <Node Id="(@1 @3 @24 Member=AuthStateProvider)" Category="CodeSchema_Property" Bounds="24.7055480923929,-233.148612250623,154.432394787382,25" CodeSchemaProperty_IsPrivate="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="AuthStateProvider" />
+    <Node Id="(@1 @3 @33 Member=PrintReport)" Category="CodeSchema_Method" Bounds="473.862234836159,-800.829949002993,96.0833333333333,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="PrintReport" />
+    <Node Id="(@1 @3 Type=Error)" Category="CodeSchema_Class" Bounds="874.447029636208,87.300752431426,86.6199999999999,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Error" UseManualLocation="True" />
+    <Node Id="(@1 @3 Type=NotFound)" Category="CodeSchema_Class" Bounds="705.150741223121,84.5777401608251,114.61,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="NotFound" UseManualLocation="True" />
+    <Node Id="(@1 @5 @18 @78)" Category="CodeSchema_Property" Bounds="496.840994369102,829.761540735185,68.7090614540484,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Id" />
+    <Node Id="(@1 @5 @20 Member=Player1Name)" Category="CodeSchema_Property" Bounds="1137.41745061048,409.381469189312,128.605728120717,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Player1Name" />
+    <Node Id="(@1 @5 @20 Member=Player2Name)" Category="CodeSchema_Property" Bounds="1137.41745061048,436.381469189309,128.605728120717,25.0000000000002" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Player2Name" />
+    <Node Id="(@1 @5 @20 Member=ResultScore)" Category="CodeSchema_Property" Bounds="1137.41745061047,463.381469189313,119.805728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="ResultScore" />
+    <Node Id="(@1 @5 @20 Member=TournamentName)" Category="CodeSchema_Property" Bounds="1137.41745061058,490.381469189313,153.622394787376,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="TournamentName" />
+    <Node Id="(@1 @5 @22 Member=Address)" Category="CodeSchema_Property" Bounds="727.955525096125,1080.44396576741,100.959061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Address" />
+    <Node Id="(@1 @5 @26 @78)" Category="CodeSchema_Property" Bounds="830.755994369104,870.258207038712,68.7090614540484,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Id" />
+    <Node Id="(@1 @5 @26 Member=ExpectedScore)" Category="CodeSchema_Property" Bounds="830.75599436911,843.260845378282,135.705728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="ExpectedScore" />
+    <Node Id="(@1 @5 @26 Member=MatchId)" Category="CodeSchema_Property" Bounds="830.755994369109,897.258207038712,101.992394787381,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="MatchId" />
+    <Node Id="(@1 @5 @26 Member=PlayerId)" Category="CodeSchema_Property" Bounds="830.755994369107,951.258207038712,100.699061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="PlayerId" />
+    <Node Id="(@1 @5 @26 Member=RatingAfter)" Category="CodeSchema_Property" Bounds="830.755994369102,978.257811579214,118.575728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="RatingAfter" />
+    <Node Id="(@1 @5 @26 Member=RatingBefore)" Category="CodeSchema_Property" Bounds="968.461722489825,843.257197026517,126.955728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="RatingBefore" />
+    <Node Id="(@1 @5 @31 Member=EndDate)" Category="CodeSchema_Property" Bounds="533.525994369126,606.073124298643,103.239061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="EndDate" />
+    <Node Id="(@1 @5 @31 Member=Level)" Category="CodeSchema_Property" Bounds="533.525994369114,660.071453308883,85.3057281207143,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Level" />
+    <Node Id="(@1 @5 @31 Member=Name)" Category="CodeSchema_Property" Bounds="533.525994369103,714.071453308883,90.1457281207151,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Name" />
+    <Node Id="(@1 @5 @31 Member=Periodicity)" Category="CodeSchema_Property" Bounds="533.525994369106,741.071193305766,113.409061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Periodicity" />
+    <Node Id="(@1 @5 Type=Role Member=Name)" Category="CodeSchema_Property" Bounds="749.013858429448,1527.81896576026,90.1457281207147,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Name" />
+    <Node Id="@100" Category="CodeSchema_Field" Bounds="918.560062662761,-325.874292069176,122.216666666667,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="newTournament" />
+    <Node Id="@101" Category="CodeSchema_Field" Bounds="624.528856743711,-856.789965311584,98.8666666666667,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="participants" />
+    <Node Id="@102" Category="CodeSchema_Property" Bounds="679.380994369112,1385.13146576742,134.505728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="PasswordHash" />
+    <Node Id="@103" Category="CodeSchema_Field" Bounds="631.335011792991,-289.108586418782,98.8333333333334,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="phoneInput" />
+    <Node Id="@104" Category="CodeSchema_Property" Bounds="679.380994369108,1412.13146576742,135.662394787381,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="PhoneNumber" />
+    <Node Id="@105" Category="CodeSchema_Field" Bounds="196.226739494812,-345.068852532084,103.05,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="phoneStatus" />
+    <Node Id="@106" Category="CodeSchema_Field" Bounds="257.090088086936,-289.108586418781,69.3233333333333,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="player" />
+    <Node Id="@107" Category="CodeSchema_Property" Bounds="830.755994369109,924.258207038712,90.439061454048,24.9999999999998" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Player" />
+    <Node Id="@108" Category="CodeSchema_Property" Bounds="718.425525096136,409.381468426381,90.4390614540478,25.0000000000009" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Player" />
+    <Node Id="@109" Category="CodeSchema_Property" Bounds="496.840994369101,883.758953308886,96.9090614540482,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Player1" />
+    <Node Id="@11" Category="CodeSchema_Class" Bounds="4.70554246266943,-724.869749002993,1282.60677443187,253.840582945517" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Incomplete" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="21" Group="Expanded" Label="ArbiterPanel" />
+    <Node Id="@110" Category="CodeSchema_Property" Bounds="496.840994369101,910.758953308886,107.169061454048,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Player1Id" />
+    <Node Id="@111" Category="CodeSchema_Property" Bounds="496.840994369106,937.758953308886,126.305728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Player1Score" />
+    <Node Id="@112" Category="CodeSchema_Property" Bounds="496.840994369106,964.758953308886,96.9090614540482,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Player2" />
+    <Node Id="@113" Category="CodeSchema_Property" Bounds="496.840994369098,991.757607497048,107.169061454049,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Player2Id" />
+    <Node Id="@114" Category="CodeSchema_Property" Bounds="718.425525096125,436.381468426394,100.699061454049,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="PlayerId" />
+    <Node Id="@115" Category="CodeSchema_Field" Bounds="148.055870905458,111.077443338273,74.4166666666667,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="players" />
+    <Node Id="@116" Category="CodeSchema_Field" Bounds="24.112083440907,-6.22816571287828,121.15,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="playersByUserId" />
+    <Node Id="@117" Category="CodeSchema_Field" Bounds="1171.16055257162,-912.750036991274,113.603333333333,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="playerToAddId" />
+    <Node Id="@118" Category="CodeSchema_Field" Bounds="784.103892008467,-572.949404960021,134.416666666667,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="playerToRegisterId" />
+    <Node Id="@119" Category="CodeSchema_Field" Bounds="356.898406161481,-289.108647453937,105.706666666667,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="ratingHistory" />
+    <Node Id="@120" Category="CodeSchema_Field" Bounds="24.7054366260141,-912.750248578458,138.696666666667,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="recentTournaments" />
+    <Node Id="@121" Category="CodeSchema_Method" Bounds="788.1622253418,-628.909504960024,186.3,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="RegisterPlayerToTournament" />
+    <Node Id="@122" Category="CodeSchema_Property" Bounds="817.043389156481,1277.13146576742,81.4890614540486,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Role" />
+    <Node Id="@123" Category="CodeSchema_Property" Bounds="817.043389156479,1304.13146576742,91.7490614540488,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="RoleId" />
+    <Node Id="@124" Category="CodeSchema_Field" Bounds="175.447079626208,-6.22819350082135,62.48,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="roles" />
+    <Node Id="@125" Category="CodeSchema_Field" Bounds="747.190558675134,-516.989276175841,154.243333333333,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="selectedTournamentId" />
+    <Node Id="@126" Category="CodeSchema_Property" Bounds="648.935055823165,606.070107497101,107.712394787382,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="StartDate" />
+    <Node Id="@127" Category="CodeSchema_Field" Bounds="450.233769181062,-62.1882101879369,114.906666666667,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="statusMessage" />
+    <Node Id="@128" Category="CodeSchema_Field" Bounds="979.858861490889,-572.949238846742,114.906666666667,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="statusMessage" />
+    <Node Id="@129" Category="CodeSchema_Field" Bounds="193.937204488122,-912.75019304594,92.2333333333333,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="topPlayers" />
+    <Node Id="@13" Category="CodeSchema_Class" Bounds="4.70543662601403,-1008.71039304594,419.156768709819,253.840544042947" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Incomplete" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="11" Group="Expanded" Label="Home" />
+    <Node Id="@130" Category="CodeSchema_Field" Bounds="1266.24888726129,-856.789936991273,99.4266666666667,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="tournament" />
+    <Node Id="@131" Category="CodeSchema_Property" Bounds="625.146722489796,829.757607497104,121.925728120717,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Tournament" />
+    <Node Id="@132" Category="CodeSchema_Property" Bounds="718.425525096133,463.381468426384,121.925728120715,24.9999999999998" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Tournament" />
+    <Node Id="@133" Category="CodeSchema_Property" Bounds="625.146722489775,856.757607497093,132.185728120718,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="TournamentId" />
+    <Node Id="@134" Category="CodeSchema_Property" Bounds="718.425525096128,490.38146842638,132.185728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="TournamentId" />
+    <Node Id="@135" Category="CodeSchema_Field" Bounds="375.057194824222,-516.989276175841,136.51,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="tournamentPlayers" />
+    <Node Id="@136" Category="CodeSchema_Field" Bounds="85.0522062683141,-516.989266058649,104.52,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="tournaments" />
+    <Node Id="@137" Category="CodeSchema_Field" Bounds="1041.40833496094,-269.914192069176,104.52,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="tournaments" />
+    <Node Id="@138" Category="CodeSchema_Property" Bounds="718.425525096131,517.38146842638,151.322394787381,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="TournamentScore" />
+    <Node Id="@139" Category="CodeSchema_Method" Bounds="276.54161760546,-401.028966057475,108.42,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="UpdatePhone" />
+    <Node Id="@140" Category="CodeSchema_Field" Bounds="167.085080434928,-289.108722052366,59.3333333333333,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="user" />
+    <Node Id="@141" Category="CodeSchema_Property" Bounds="727.955525096122,1161.4439657674,82.2357281207148,25.0000000000005" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="User" />
+    <Node Id="@142" Category="CodeSchema_Property" Bounds="727.955525096133,1188.4439657674,92.4957281207146,25.0000000000005" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="UserId" />
+    <Node Id="@143" Category="CodeSchema_Field" Bounds="268.473753922247,-6.22809147628089,64.4266666666667,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="users" />
+    <Node Id="@15" Category="CodeSchema_Class" Bounds="127.980876163114,71.0773365609321,247.396758626292,140.960326337973" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Incomplete" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="6" Group="Expanded" Label="Leaderboard" UseManualLocation="True" />
+    <Node Id="@17" Category="CodeSchema_Class" Bounds="439.791687643902,75.6365668784716,216.053339408965,140.960303383058" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Incomplete" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="5" Group="Expanded" Label="Login" UseManualLocation="True" />
+    <Node Id="@19" Category="CodeSchema_Class" Bounds="490.840994369098,803.757507497104,272.491456241396,219.000199999944" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Incomplete" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="10" Group="Expanded" Label="Match" LayoutSettings="List" />
+    <Node Id="@2" Category="CodeSchema_Assembly" AssemblyTimestamp="12/05/2026 11:56:37" Bounds="-35.8879158020022,-1088.7106146607,1461.56346837362,2687.52988220961" CodeSchemaProperty_StrongName="ChessTournament, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" CommonLabel="ChessTournament" DelayedChildNodesState="Incomplete" DelayedCrossGroupLinksState="Fetched" FilePath="$(0673f5ec-638a-434f-a24c-c74ee0bd2d7e.OutputPath)" Group="Expanded" Label="ChessTournament.dll" UseManualLocation="True" />
+    <Node Id="@21" Category="CodeSchema_Class" Bounds="1131.41745061047,383.381369189312,165.622394787482,138.000200000001" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Incomplete" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="5" Group="Expanded" Label="MatchResultView" LayoutSettings="List" />
+    <Node Id="@23" Category="CodeSchema_Class" Bounds="721.955525096121,1054.44386576741,144.262394787382,165.000199999997" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Incomplete" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="6" Group="Expanded" Label="Player" LayoutSettings="List" />
+    <Node Id="@25" Category="CodeSchema_Class" Bounds="4.70554806977952,-441.029066057476,863.854524758368,252.880553806853" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Incomplete" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="16" Group="Expanded" Label="Profile" />
+    <Node Id="@27" Category="CodeSchema_Class" Bounds="824.755994369102,817.257097026517,276.661456241438,192.000814552697" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Incomplete" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="8" Group="Expanded" Label="RatingHistory" LayoutSettings="List" />
+    <Node Id="@29" Category="CodeSchema_Class" Bounds="694.613979925231,-154.499838513686,603.982908084563,196.92040616288" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Incomplete" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="9" Group="Expanded" Label="Register" UseManualLocation="True" />
+    <Node Id="@30" Category="CodeSchema_Class" Bounds="743.013858429448,1474.81886576026,102.145728120715,84.0001999999999" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Incomplete" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="3" Group="Expanded" Label="Role" LayoutSettings="List" />
+    <Node Id="@32" Category="CodeSchema_Class" Bounds="527.525994369102,580.070007497101,235.121456241445,192.001285808665" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Incomplete" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="8" Group="Expanded" Label="Tournament" LayoutSettings="List" />
+    <Node Id="@34" Category="CodeSchema_Class" Bounds="453.862205335834,-1008.71023699127,931.813348592123,253.840387988281" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Incomplete" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="16" Group="Expanded" Label="TournamentDetails" />
+    <Node Id="@36" Category="CodeSchema_Class" Bounds="703.833389156482,383.381368426381,180.506666666667,165.000199999999" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Incomplete" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="6" Group="Expanded" Label="TournamentParticipant" LayoutSettings="List" />
+    <Node Id="@38" Category="CodeSchema_Class" Bounds="898.56006266276,-421.834492069176,414.783333333333,197.8804" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Incomplete" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="9" Group="Expanded" Label="Tournaments" />
+    <Node Id="@4" Category="CodeSchema_Namespace" Bounds="-15.8879158020022,-1048.7105146607,1421.56346837362,1285.30748728883" DelayedChildNodesState="Fetched" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="11" Group="Expanded" Label="ChessTournament.Components.Pages" LayoutSettings="TopToBottom" UseManualLocation="True" />
+    <Node Id="@40" Category="CodeSchema_Class" Bounds="673.380994369097,1251.13136576742,241.411456241431,192.0002" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Incomplete" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="9" Group="Expanded" Label="UserAccount" LayoutSettings="List" />
+    <Node Id="@41" Category="CodeSchema_Method" Bounds="536.085589192712,-572.949404960021,186.453333333333,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="LoadTournamentParticipants" />
+    <Node Id="@43" Category="CodeSchema_Method" Bounds="594.892194824221,-628.909504960022,162.84,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="OnTournamentChanged" />
+    <Node Id="@45" Category="CodeSchema_Method" Bounds="366.5622253418,-684.869594841657,103.5,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="DeleteMatch" />
+    <Node Id="@46" Category="CodeSchema_Method" Bounds="282.685390071358,-118.148292603906,94.0033333333333,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="DeleteUser" />
+    <Node Id="@47" Category="CodeSchema_Method" Bounds="546.760435847728,-118.148312269236,97.8533333333334,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="UpdateRole" />
+    <Node Id="@48" Category="CodeSchema_Method" Bounds="881.080558675133,-684.869621893615,92.4633333333334,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="SaveResult" />
+    <Node Id="@49" Category="CodeSchema_Method" Bounds="407.223738663477,-118.148312269236,108.926666666667,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="UpdateRating" />
+    <Node Id="@51" Category="CodeSchema_Method" Bounds="139.827087255607,-62.188293519433,99.72,25.96" CodeSchemaProperty_IsConstructor="True" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsSpecialName="True" DelayedCrossGroupLinksState="Fetched" Label="AdminUsers" />
+    <Node Id="@52" Category="CodeSchema_Method" Bounds="199.922210083011,-572.949394841655,100.78,25.96" CodeSchemaProperty_IsConstructor="True" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsSpecialName="True" DelayedCrossGroupLinksState="Fetched" Label="ArbiterPanel" />
+    <Node Id="@53" Category="CodeSchema_Method" Bounds="205.972105305993,-968.71029304594,68.1633333333334,25.96" CodeSchemaProperty_IsConstructor="True" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsSpecialName="True" DelayedCrossGroupLinksState="Fetched" Label="Home" />
+    <Node Id="@54" Category="CodeSchema_Method" Bounds="511.866663200868,-345.068760979347,69.77,25.96" CodeSchemaProperty_IsConstructor="True" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsSpecialName="True" DelayedCrossGroupLinksState="Fetched" Label="Profile" />
+    <Node Id="@55" Category="CodeSchema_Method" Bounds="714.613979925231,-114.499738513686,78.6866666666667,25.96" CodeSchemaProperty_IsConstructor="True" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsSpecialName="True" DelayedCrossGroupLinksState="Fetched" Label="Register" />
+    <Node Id="@56" Category="CodeSchema_Method" Bounds="727.338917778867,-912.750070975649,135.246666666667,25.96" CodeSchemaProperty_IsConstructor="True" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsSpecialName="True" DelayedCrossGroupLinksState="Fetched" Label="TournamentDetails" />
+    <Node Id="@57" Category="CodeSchema_Method" Bounds="927.383395996094,-381.834392069176,104.57,25.96" CodeSchemaProperty_IsConstructor="True" CodeSchemaProperty_IsPublic="True" CodeSchemaProperty_IsSpecialName="True" DelayedCrossGroupLinksState="Fetched" Label="Tournaments" />
+    <Node Id="@58" Category="CodeSchema_Method" Bounds="1145.21888590495,-968.710136991274,165.486666666667,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="AddPlayerToTournament" />
+    <Node Id="@59" Category="CodeSchema_Method" Bounds="1171.99339599609,-381.834392069176,121.35,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="AddTournament" />
+    <Node Id="@6" Category="CodeSchema_Namespace" Bounds="470.840994369098,343.38126842638,846.198851028854,1235.43789733388" DelayedChildNodesState="Fetched" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="8" Group="Expanded" Label="ChessTournament.Entities" />
+    <Node Id="@60" Category="CodeSchema_Field" Bounds="220.310543416345,-516.989266057476,86.0033333333333,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="allPlayers" />
+    <Node Id="@61" Category="CodeSchema_Field" Bounds="473.862205335833,-856.790049002993,120.2,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="availablePlayers" />
+    <Node Id="@62" Category="CodeSchema_Field" Bounds="541.795528157556,-516.989276175841,175.033333333333,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="availablePlayersToRegister" />
+    <Node Id="@63" Category="CodeSchema_Property" Bounds="727.955525096121,1107.4439657674,132.262394787382,25.0000000000009" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="CurrentRating" />
+    <Node Id="@64" Category="CodeSchema_Field" Bounds="57.3216975331423,-345.068822052387,108.86,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="currentUserId" />
+    <Node Id="@66" Category="CodeSchema_Property" Bounds="363.640890062317,-5.74821219195019,112.092394787382,25" CodeSchemaProperty_IsPrivate="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="DbFactory" />
+    <Node Id="@67" Category="CodeSchema_Property" Bounds="362.266017372513,-572.469317746004,112.092394787382,25" CodeSchemaProperty_IsPrivate="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="DbFactory" />
+    <Node Id="@68" Category="CodeSchema_Property" Bounds="24.7055480697795,-288.62857913469,112.092394787382,25" CodeSchemaProperty_IsPrivate="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="DbFactory" />
+    <Node Id="@69" Category="CodeSchema_Property" Bounds="1056.91115988909,-58.0597406219695,112.092394787382,25" CodeSchemaProperty_IsPrivate="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="DbFactory" />
+    <Node Id="@7" Category="CodeSchema_Class" Bounds="751.085691374147,-2.5795323508064,137.743333333333,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="RegisterModel" />
+    <Node Id="@70" Category="CodeSchema_Property" Bounds="1083.91604210175,-856.309934909091,112.092394787382,25" CodeSchemaProperty_IsPrivate="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="DbFactory" />
+    <Node Id="@71" Category="CodeSchema_Property" Bounds="1176.62230518862,-269.43419744116,112.092394787382,25" CodeSchemaProperty_IsPrivate="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="DbFactory" />
+    <Node Id="@72" Category="CodeSchema_Property" Bounds="679.380994369103,1277.13146576742,86.775728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Email" />
+    <Node Id="@73" Category="CodeSchema_Field" Bounds="1125.5539835612,-572.949238846742,109.516666666667,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="errorMessage" />
+    <Node Id="@74" Category="CodeSchema_Field" Bounds="917.199071477978,-58.5396326176901,109.516666666667,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="errorMessage" />
+    <Node Id="@75" Category="CodeSchema_Property" Bounds="679.380994369113,1304.13146576742,112.245728120714,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="FirstName" />
+    <Node Id="@76" Category="CodeSchema_Method" Bounds="1004.33058919271,-684.869649002993,193.963333333333,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="GenerateRoundRobinMatches" />
+    <Node Id="@77" Category="CodeSchema_Method" Bounds="827.780738144629,-114.499738513686,116.353333333333,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="HandleRegister" />
+    <Node Id="@79" Category="CodeSchema_Property" Bounds="727.955525096127,1134.44396576741,68.7090614540484,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Id" />
+    <Node Id="@80" Category="CodeSchema_Property" Bounds="749.01385842946,1500.81896576026,68.7090614540484,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Id" />
+    <Node Id="@81" Category="CodeSchema_Property" Bounds="533.525994369104,633.071453308883,68.7090614540484,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Id" />
+    <Node Id="@82" Category="CodeSchema_Property" Bounds="984.607708768421,-856.309960397373,68.7090614540493,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Id" />
+    <Node Id="@83" Category="CodeSchema_Property" Bounds="679.380994369097,1331.13146576742,68.7090614540489,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Id" />
+    <Node Id="@84" Category="CodeSchema_Field" Bounds="316.245538669167,-912.749956899951,87.6166666666667,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="isLoading" />
+    <Node Id="@85" Category="CodeSchema_Field" Bounds="760.943406161481,-289.108586418781,87.6166666666667,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="isLoading" />
+    <Node Id="@86" Category="CodeSchema_Field" Bounds="866.153978814024,-856.789953983461,87.6166666666667,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="isLoading" />
+    <Node Id="@87" Category="CodeSchema_Property" Bounds="679.380994369116,1358.13146576742,111.062394787381,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="LastName" />
+    <Node Id="@88" Category="CodeSchema_Method" Bounds="270.413723404696,-62.1881926039054,86.5466666666667,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="LoadData" />
+    <Node Id="@89" Category="CodeSchema_Method" Bounds="288.038876749678,-628.909494841656,86.5466666666667,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="LoadData" />
+    <Node Id="@9" Category="CodeSchema_Class" Bounds="4.1120834409071,-158.148412250624,660.501685740152,197.880399981387" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="Incomplete" DelayedCrossGroupLinksState="Fetched" FetchedChildrenCount="13" Group="Expanded" Label="AdminUsers" UseManualLocation="True" />
+    <Node Id="@90" Category="CodeSchema_Method" Bounds="361.940072828146,-345.068760979348,95.6233333333333,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="LoadProfile" />
+    <Node Id="@91" Category="CodeSchema_Method" Bounds="943.950553927956,-912.750053983461,150.023333333333,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="LoadTournamentData" />
+    <Node Id="@92" Category="CodeSchema_Method" Bounds="1071.45666829427,-325.874292069176,130.423333333333,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="LoadTournaments" />
+    <Node Id="@93" Category="CodeSchema_Property" Bounds="496.840994369104,856.758953308886,116.595728120715,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="MatchDate" />
+    <Node Id="@94" Category="CodeSchema_Field" Bounds="24.7055424626694,-572.949394842825,81.2133333333333,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="matches" />
+    <Node Id="@95" Category="CodeSchema_Field" Bounds="754.355523410378,-856.789970975649,81.2133333333334,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="matches" />
+    <Node Id="@96" Category="CodeSchema_Property" Bounds="533.525994369102,687.071453308883,103.102394787382,25" CodeSchemaProperty_IsPublic="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Matches" />
+    <Node Id="@97" Category="CodeSchema_Field" Bounds="493.03180052997,-289.108647453936,107.44,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="matchHistory" />
+    <Node Id="@98" Category="CodeSchema_Field" Bounds="784.649101995559,-58.5396326176924,70.6166666666667,25.96" CodeSchemaProperty_IsPrivate="True" DelayedCrossGroupLinksState="Fetched" Label="model" />
+    <Node Id="@99" Category="CodeSchema_Property" Bounds="1199.31782655574,-58.0597406219649,79.2790614540486,25" CodeSchemaProperty_IsPrivate="True" DelayedChildNodesState="NotFetched" DelayedCrossGroupLinksState="Fetched" Group="Collapsed" Label="Nav" />
+  </Nodes>
+  <Links>
+    <Link Source="@100" Target="@32" Category="References" Weight="1" />
+    <Link Source="@101" Target="@36" Category="References" Weight="1" />
+    <Link Source="@106" Target="@23" Category="References" Weight="1" />
+    <Link Source="@107" Target="@23" Category="References" Bounds="629.273665507588,711.435395554051,178.57561159533,364.94371374142" IsSourceVirtualized="True" Weight="4">
+      <Category Ref="CodeSchema_ReturnTypeLink" />
+    </Link>
+    <Link Source="@108" Target="@23" Category="References" Bounds="547.118305205951,307.645445803391,26.7864349036316,221.770618236734" IsSourceVirtualized="True" Weight="4">
+      <Category Ref="CodeSchema_ReturnTypeLink" />
+    </Link>
+    <Link Source="@109" Target="@23" Category="References" Bounds="391.166974791003,622.369842068849,112.65208671145,2.10866900334406" IsSourceVirtualized="True" Weight="4">
+      <Category Ref="CodeSchema_ReturnTypeLink" />
+    </Link>
+    <Link Source="@11" Target="@118" Category="Contains" FetchingParent="@11" />
+    <Link Source="@11" Target="@121" Category="Contains" FetchingParent="@11" />
+    <Link Source="@11" Target="@125" Category="Contains" FetchingParent="@11" />
+    <Link Source="@11" Target="@128" Category="Contains" FetchingParent="@11" />
+    <Link Source="@11" Target="@135" Category="Contains" FetchingParent="@11" />
+    <Link Source="@11" Target="@136" Category="Contains" FetchingParent="@11" />
+    <Link Source="@11" Target="@41" Category="Contains" FetchingParent="@11" />
+    <Link Source="@11" Target="@43" Category="Contains" FetchingParent="@11" />
+    <Link Source="@11" Target="@45" Category="Contains" FetchingParent="@11" />
+    <Link Source="@11" Target="@48" Category="Contains" FetchingParent="@11" />
+    <Link Source="@11" Target="@52" Category="Contains" FetchingParent="@11" />
+    <Link Source="@11" Target="@60" Category="Contains" FetchingParent="@11" />
+    <Link Source="@11" Target="@62" Category="Contains" FetchingParent="@11" />
+    <Link Source="@11" Target="@67" Category="Contains" FetchingParent="@11" />
+    <Link Source="@11" Target="@73" Category="Contains" FetchingParent="@11" />
+    <Link Source="@11" Target="@76" Category="Contains" FetchingParent="@11" />
+    <Link Source="@11" Target="@89" Category="Contains" FetchingParent="@11" />
+    <Link Source="@11" Target="@94" Category="Contains" FetchingParent="@11" />
+    <Link Source="@112" Target="@23" Category="References" Bounds="379.399527223525,648.330337572601,124.898872800716,42.555465726708" IsSourceVirtualized="True" Weight="4">
+      <Category Ref="CodeSchema_ReturnTypeLink" />
+    </Link>
+    <Link Source="@115" Target="@23" Category="References" Weight="1" />
+    <Link Source="@116" Target="@23" Category="References" Weight="1" />
+    <Link Source="@119" Target="@27" Category="References" Weight="1" />
+    <Link Source="@120" Target="@32" Category="References" Weight="1" />
+    <Link Source="@121" Target="@114" Category="CodeSchema_Calls" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@121" Target="@118" Category="CodeSchema_FieldRead" Bounds="862.523071289063,-602.961059570313,11.83056640625,22.0679321289063" Weight="3">
+      <Category Ref="CodeSchema_FieldWrite" />
+    </Link>
+    <Link Source="@121" Target="@125" Category="CodeSchema_FieldRead" Bounds="862.074768066406,-602.961059570313,76.772705078125,82.3377685546875" Weight="2" />
+    <Link Source="@121" Target="@128" Category="CodeSchema_FieldWrite" Bounds="917.49658203125,-602.961059570313,75.1597290039063,26.9611206054688" Weight="2" />
+    <Link Source="@121" Target="@134" Category="CodeSchema_Calls" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@121" Target="@138" Category="CodeSchema_Calls" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@121" Target="@36" Category="References" Weight="3" />
+    <Link Source="@121" Target="@41" Category="CodeSchema_Calls" Bounds="696.549926757813,-602.961059570313,126.310485839844,28.0489501953125" Weight="1" />
+    <Link Source="@121" Target="@67" Category="CodeSchema_Calls" Bounds="482.699645996094,-604.943725585938,305.640319824219,33.8263549804688" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@121" Target="@73" Category="CodeSchema_FieldWrite" Bounds="950.665649414063,-602.961059570313,166.053588867188,31.078125" Weight="1" />
+    <Link Source="@122" Target="@30" Category="References" Bounds="440.023440189097,991.331474723971,72.7524304847515,4.65584652128166" IsSourceVirtualized="True" Weight="4">
+      <Category Ref="CodeSchema_ReturnTypeLink" />
+    </Link>
+    <Link Source="@124" Target="@30" Category="References" Weight="1" />
+    <Link Source="@129" Target="@23" Category="References" Weight="1" />
+    <Link Source="@13" Target="(@1 @3 @12 @65)" Category="Contains" FetchingParent="@13" />
+    <Link Source="@13" Target="(@1 @3 @12 Member=completedMatches)" Category="Contains" FetchingParent="@13" />
+    <Link Source="@13" Target="(@1 @3 @12 Member=totalPlayers)" Category="Contains" FetchingParent="@13" />
+    <Link Source="@13" Target="(@1 @3 @12 Member=totalTournaments)" Category="Contains" FetchingParent="@13" />
+    <Link Source="@13" Target="@120" Category="Contains" FetchingParent="@13" />
+    <Link Source="@13" Target="@129" Category="Contains" FetchingParent="@13" />
+    <Link Source="@13" Target="@53" Category="Contains" FetchingParent="@13" />
+    <Link Source="@13" Target="@84" Category="Contains" FetchingParent="@13" />
+    <Link Source="@130" Target="@32" Category="References" Weight="1" />
+    <Link Source="@131" Target="@32" Category="References" Bounds="327.604923231481,476.070071534005,18.3013781271834,430.131820808668" IsSourceVirtualized="True" Weight="4">
+      <Category Ref="CodeSchema_ReturnTypeLink" />
+    </Link>
+    <Link Source="@132" Target="@32" Category="References" Bounds="421.616518993239,394.91008831809,193.715243548494,98.6004235931231" IsSourceVirtualized="True" Weight="4">
+      <Category Ref="CodeSchema_ReturnTypeLink" />
+    </Link>
+    <Link Source="@135" Target="@23" Category="References" Weight="1" />
+    <Link Source="@136" Target="@32" Category="References" Weight="1" />
+    <Link Source="@137" Target="@32" Category="References" Weight="1" />
+    <Link Source="@139" Target="@103" Category="CodeSchema_FieldRead" Bounds="384.961730957031,-380.673919677734,273.067932128906,85.8464660644531" Weight="1" />
+    <Link Source="@139" Target="@104" Category="CodeSchema_Calls" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@139" Target="@105" Category="CodeSchema_FieldWrite" Bounds="274.466064453125,-375.068542480469,37.0337219238281,24.9687805175781" Weight="1" />
+    <Link Source="@139" Target="@40" Category="References" Weight="8" />
+    <Link Source="@139" Target="@64" Category="CodeSchema_FieldRead" Bounds="171.268936157227,-375.068542480469,108.685440063477,27.7718811035156" Weight="1" />
+    <Link Source="@139" Target="@68" Category="CodeSchema_Calls" Bounds="145.380859375,-375.068542480469,185.370880126953,88.2865295410156" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@139" Target="@90" Category="CodeSchema_Calls" Bounds="349.075897216797,-375.068542480469,35.0075378417969,24.7977600097656" Weight="1" />
+    <Link Source="@140" Target="@40" Category="References" Weight="1" />
+    <Link Source="@141" Target="@40" Category="References" Bounds="560.917694874479,670.351223796756,9.36737611333967,119.196544417944" IsSourceVirtualized="True" Weight="4">
+      <Category Ref="CodeSchema_ReturnTypeLink" />
+    </Link>
+    <Link Source="@143" Target="@40" Category="References" Weight="1" />
+    <Link Source="@15" Target="(@1 @3 @14 @50)" Category="Contains" FetchingParent="@15" />
+    <Link Source="@15" Target="(@1 @3 @14 @65)" Category="Contains" FetchingParent="@15" />
+    <Link Source="@15" Target="@115" Category="Contains" FetchingParent="@15" />
+    <Link Source="@17" Target="(@1 @3 @16 @50)" Category="Contains" FetchingParent="@17" />
+    <Link Source="@17" Target="(@1 @3 @16 Member=Nav)" Category="Contains" FetchingParent="@17" />
+    <Link Source="@17" Target="(@1 @3 @16 Member=hasError)" Category="Contains" FetchingParent="@17" />
+    <Link Source="@19" Target="(@1 @5 @18 @78)" Category="Contains" FetchingParent="@19" />
+    <Link Source="@19" Target="@109" Category="Contains" FetchingParent="@19" />
+    <Link Source="@19" Target="@110" Category="Contains" FetchingParent="@19" />
+    <Link Source="@19" Target="@111" Category="Contains" FetchingParent="@19" />
+    <Link Source="@19" Target="@112" Category="Contains" FetchingParent="@19" />
+    <Link Source="@19" Target="@113" Category="Contains" FetchingParent="@19" />
+    <Link Source="@19" Target="@131" Category="Contains" FetchingParent="@19" />
+    <Link Source="@19" Target="@133" Category="Contains" FetchingParent="@19" />
+    <Link Source="@19" Target="@93" Category="Contains" FetchingParent="@19" />
+    <Link Source="@2" Target="@4" Category="Contains" FetchingParent="@2" />
+    <Link Source="@2" Target="@6" Category="Contains" FetchingParent="@2" />
+    <Link Source="@21" Target="(@1 @5 @20 Member=Player1Name)" Category="Contains" FetchingParent="@21" />
+    <Link Source="@21" Target="(@1 @5 @20 Member=Player2Name)" Category="Contains" FetchingParent="@21" />
+    <Link Source="@21" Target="(@1 @5 @20 Member=ResultScore)" Category="Contains" FetchingParent="@21" />
+    <Link Source="@21" Target="(@1 @5 @20 Member=TournamentName)" Category="Contains" FetchingParent="@21" />
+    <Link Source="@23" Target="(@1 @5 @22 Member=Address)" Category="Contains" FetchingParent="@23" />
+    <Link Source="@23" Target="@141" Category="Contains" FetchingParent="@23" />
+    <Link Source="@23" Target="@142" Category="Contains" FetchingParent="@23" />
+    <Link Source="@23" Target="@63" Category="Contains" FetchingParent="@23" />
+    <Link Source="@23" Target="@79" Category="Contains" FetchingParent="@23" />
+    <Link Source="@25" Target="(@1 @3 @24 Member=AuthStateProvider)" Category="Contains" FetchingParent="@25" />
+    <Link Source="@25" Target="@103" Category="Contains" FetchingParent="@25" />
+    <Link Source="@25" Target="@105" Category="Contains" FetchingParent="@25" />
+    <Link Source="@25" Target="@106" Category="Contains" FetchingParent="@25" />
+    <Link Source="@25" Target="@119" Category="Contains" FetchingParent="@25" />
+    <Link Source="@25" Target="@139" Category="Contains" FetchingParent="@25" />
+    <Link Source="@25" Target="@140" Category="Contains" FetchingParent="@25" />
+    <Link Source="@25" Target="@54" Category="Contains" FetchingParent="@25" />
+    <Link Source="@25" Target="@64" Category="Contains" FetchingParent="@25" />
+    <Link Source="@25" Target="@68" Category="Contains" FetchingParent="@25" />
+    <Link Source="@25" Target="@85" Category="Contains" FetchingParent="@25" />
+    <Link Source="@25" Target="@90" Category="Contains" FetchingParent="@25" />
+    <Link Source="@25" Target="@97" Category="Contains" FetchingParent="@25" />
+    <Link Source="@27" Target="(@1 @5 @26 @78)" Category="Contains" FetchingParent="@27" />
+    <Link Source="@27" Target="(@1 @5 @26 Member=ExpectedScore)" Category="Contains" FetchingParent="@27" />
+    <Link Source="@27" Target="(@1 @5 @26 Member=MatchId)" Category="Contains" FetchingParent="@27" />
+    <Link Source="@27" Target="(@1 @5 @26 Member=PlayerId)" Category="Contains" FetchingParent="@27" />
+    <Link Source="@27" Target="(@1 @5 @26 Member=RatingAfter)" Category="Contains" FetchingParent="@27" />
+    <Link Source="@27" Target="(@1 @5 @26 Member=RatingBefore)" Category="Contains" FetchingParent="@27" />
+    <Link Source="@27" Target="@107" Category="Contains" FetchingParent="@27" />
+    <Link Source="@29" Target="@55" Category="Contains" FetchingParent="@29" />
+    <Link Source="@29" Target="@69" Category="Contains" FetchingParent="@29" />
+    <Link Source="@29" Target="@7" Category="Contains" FetchingParent="@29" />
+    <Link Source="@29" Target="@74" Category="Contains" FetchingParent="@29" />
+    <Link Source="@29" Target="@77" Category="Contains" FetchingParent="@29" />
+    <Link Source="@29" Target="@98" Category="Contains" FetchingParent="@29" />
+    <Link Source="@29" Target="@99" Category="Contains" FetchingParent="@29" />
+    <Link Source="@30" Target="(@1 @5 Type=Role Member=Name)" Category="Contains" FetchingParent="@30" />
+    <Link Source="@30" Target="@80" Category="Contains" FetchingParent="@30" />
+    <Link Source="@32" Target="(@1 @5 @31 Member=EndDate)" Category="Contains" FetchingParent="@32" />
+    <Link Source="@32" Target="(@1 @5 @31 Member=Level)" Category="Contains" FetchingParent="@32" />
+    <Link Source="@32" Target="(@1 @5 @31 Member=Name)" Category="Contains" FetchingParent="@32" />
+    <Link Source="@32" Target="(@1 @5 @31 Member=Periodicity)" Category="Contains" FetchingParent="@32" />
+    <Link Source="@32" Target="@126" Category="Contains" FetchingParent="@32" />
+    <Link Source="@32" Target="@81" Category="Contains" FetchingParent="@32" />
+    <Link Source="@32" Target="@96" Category="Contains" FetchingParent="@32" />
+    <Link Source="@34" Target="(@1 @3 @33 Member=PrintReport)" Category="Contains" FetchingParent="@34" />
+    <Link Source="@34" Target="@101" Category="Contains" FetchingParent="@34" />
+    <Link Source="@34" Target="@117" Category="Contains" FetchingParent="@34" />
+    <Link Source="@34" Target="@130" Category="Contains" FetchingParent="@34" />
+    <Link Source="@34" Target="@56" Category="Contains" FetchingParent="@34" />
+    <Link Source="@34" Target="@58" Category="Contains" FetchingParent="@34" />
+    <Link Source="@34" Target="@61" Category="Contains" FetchingParent="@34" />
+    <Link Source="@34" Target="@70" Category="Contains" FetchingParent="@34" />
+    <Link Source="@34" Target="@82" Category="Contains" FetchingParent="@34" />
+    <Link Source="@34" Target="@86" Category="Contains" FetchingParent="@34" />
+    <Link Source="@34" Target="@91" Category="Contains" FetchingParent="@34" />
+    <Link Source="@34" Target="@95" Category="Contains" FetchingParent="@34" />
+    <Link Source="@36" Target="@108" Category="Contains" FetchingParent="@36" />
+    <Link Source="@36" Target="@114" Category="Contains" FetchingParent="@36" />
+    <Link Source="@36" Target="@132" Category="Contains" FetchingParent="@36" />
+    <Link Source="@36" Target="@134" Category="Contains" FetchingParent="@36" />
+    <Link Source="@36" Target="@138" Category="Contains" FetchingParent="@36" />
+    <Link Source="@38" Target="@100" Category="Contains" FetchingParent="@38" />
+    <Link Source="@38" Target="@137" Category="Contains" FetchingParent="@38" />
+    <Link Source="@38" Target="@57" Category="Contains" FetchingParent="@38" />
+    <Link Source="@38" Target="@59" Category="Contains" FetchingParent="@38" />
+    <Link Source="@38" Target="@71" Category="Contains" FetchingParent="@38" />
+    <Link Source="@38" Target="@92" Category="Contains" FetchingParent="@38" />
+    <Link Source="@4" Target="(@1 @3 Type=Error)" Category="Contains" FetchingParent="@4" />
+    <Link Source="@4" Target="(@1 @3 Type=NotFound)" Category="Contains" FetchingParent="@4" />
+    <Link Source="@4" Target="@11" Category="Contains" FetchingParent="@4" />
+    <Link Source="@4" Target="@13" Category="Contains" FetchingParent="@4" />
+    <Link Source="@4" Target="@15" Category="Contains" FetchingParent="@4" />
+    <Link Source="@4" Target="@17" Category="Contains" FetchingParent="@4" />
+    <Link Source="@4" Target="@25" Category="Contains" FetchingParent="@4" />
+    <Link Source="@4" Target="@29" Category="Contains" FetchingParent="@4" />
+    <Link Source="@4" Target="@34" Category="Contains" FetchingParent="@4" />
+    <Link Source="@4" Target="@38" Category="Contains" FetchingParent="@4" />
+    <Link Source="@4" Target="@9" Category="Contains" FetchingParent="@4" />
+    <Link Source="@40" Target="@102" Category="Contains" FetchingParent="@40" />
+    <Link Source="@40" Target="@104" Category="Contains" FetchingParent="@40" />
+    <Link Source="@40" Target="@122" Category="Contains" FetchingParent="@40" />
+    <Link Source="@40" Target="@123" Category="Contains" FetchingParent="@40" />
+    <Link Source="@40" Target="@72" Category="Contains" FetchingParent="@40" />
+    <Link Source="@40" Target="@75" Category="Contains" FetchingParent="@40" />
+    <Link Source="@40" Target="@83" Category="Contains" FetchingParent="@40" />
+    <Link Source="@40" Target="@87" Category="Contains" FetchingParent="@40" />
+    <Link Source="@41" Target="@125" Category="CodeSchema_FieldRead" Bounds="674.542724609375,-547.001098632813,95.8881225585938,27.5174560546875" Weight="1" />
+    <Link Source="@41" Target="@135" Category="CodeSchema_FieldWrite" Bounds="495.073547363281,-547.001098632813,91.095703125,27.4071044921875" Weight="2" />
+    <Link Source="@41" Target="@23" Category="References" Weight="6" />
+    <Link Source="@41" Target="@36" Category="References" Weight="4" />
+    <Link Source="@41" Target="@60" Category="CodeSchema_FieldRead" Bounds="315.210479736328,-547.001098632813,229.207489013672,35.0449523925781" Weight="2" />
+    <Link Source="@41" Target="@62" Category="CodeSchema_FieldWrite" Bounds="629.312194824219,-547.001098632813,0,21" Weight="2" />
+    <Link Source="@43" Target="@118" Category="CodeSchema_FieldWrite" Bounds="716.903686523438,-602.961059570313,85.24462890625,27.2587890625" Weight="1" />
+    <Link Source="@43" Target="@125" Category="CodeSchema_FieldWrite" Bounds="694.172424316406,-602.961059570313,106.602783203125,80.3888549804688" Weight="1" />
+    <Link Source="@43" Target="@128" Category="CodeSchema_FieldWrite" Bounds="756.469787597656,-603.515502929688,214.495300292969,33.2496948242188" Weight="1" />
+    <Link Source="@43" Target="@41" Category="CodeSchema_Calls" Bounds="646.002197265625,-602.961059570313,19.4082641601563,23.1082763671875" Weight="1" />
+    <Link Source="@43" Target="@67" Category="CodeSchema_Calls" Bounds="480.912384033203,-602.961059570313,135.556365966797,29.4020385742188" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@43" Target="@73" Category="CodeSchema_FieldWrite" Bounds="757.571533203125,-604.992492675781,359.785400390625,31.6766967773438" Weight="1" />
+    <Link Source="@45" Target="@111" Category="CodeSchema_Calls" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@45" Target="@128" Category="CodeSchema_FieldWrite" Bounds="470.062194824219,-669.02392578125,555.359924316406,88.2500610351563" Weight="1" />
+    <Link Source="@45" Target="@19" Category="References" Weight="9" />
+    <Link Source="@45" Target="@67" Category="CodeSchema_Calls" Bounds="418.312194824219,-658.921020507813,0,77.43994140625" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@45" Target="@89" Category="CodeSchema_Calls" Bounds="359.061340332031,-658.921020507813,39.0710754394531,25.1312255859375" Weight="1" />
+    <Link Source="@46" Target="@127" Category="CodeSchema_FieldWrite" Bounds="370.974212646484,-92.1902694702148,86.839599609375,27.3008041381836" Weight="1" />
+    <Link Source="@46" Target="@40" Category="References" Weight="9" />
+    <Link Source="@46" Target="@66" Category="CodeSchema_Calls" Bounds="343.140045166016,-92.1902694702148,64.9312133789063,78.627179145813" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@46" Target="@88" Category="CodeSchema_Calls" Bounds="319.872222900391,-92.1902694702148,6.10342407226563,21.3467483520508" Weight="1" />
+    <Link Source="@47" Target="@123" Category="CodeSchema_Calls" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@47" Target="@127" Category="CodeSchema_FieldWrite" Bounds="535.693115234375,-92.1902694702148,39.58203125,25.1705780029297" Weight="1" />
+    <Link Source="@47" Target="@40" Category="References" Weight="8" />
+    <Link Source="@47" Target="@66" Category="CodeSchema_Calls" Bounds="476.821350097656,-92.1902694702148,118.865539550781,84.1903343200684" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@47" Target="@88" Category="CodeSchema_Calls" Bounds="365.788055419922,-95.4612731933594,180.972137451172,35.912052154541" Weight="1" />
+    <Link Source="@48" Target="@128" Category="CodeSchema_FieldWrite" Bounds="952.826843261719,-658.921020507813,84.4852905273438,76.9599609375" Weight="1" />
+    <Link Source="@48" Target="@67" Category="CodeSchema_Calls" Bounds="429.927825927734,-668.399658203125,451.152679443359,88.1057739257813" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@48" Target="@73" Category="CodeSchema_FieldWrite" Bounds="961.127319335938,-658.921020507813,185.401733398438,81.9083862304688" Weight="1" />
+    <Link Source="@48" Target="@89" Category="CodeSchema_Calls" Bounds="383.446258544922,-668.441101074219,497.634246826172,41.9736938476563" Weight="1" />
+    <Link Source="@49" Target="@127" Category="CodeSchema_FieldWrite" Bounds="472.356628417969,-92.1902694702148,18.9454040527344,23.0474624633789" Weight="1" />
+    <Link Source="@49" Target="@23" Category="References" Weight="8" />
+    <Link Source="@49" Target="@63" Category="CodeSchema_Calls" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@49" Target="@66" Category="CodeSchema_Calls" Bounds="419.686859130859,-92.1902694702148,32.258056640625,77.4399919509888" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@49" Target="@88" Category="CodeSchema_Calls" Bounds="356.434020996094,-92.1902694702148,70.9240417480469,26.8169555664063" Weight="1" />
+    <Link Source="@51" Target="@116" Category="CodeSchema_FieldWrite" Bounds="116.984191894531,-36.2302742004395,48.3477783203125,25.7670583724976" Weight="1" />
+    <Link Source="@51" Target="@124" Category="CodeSchema_FieldWrite" Bounds="193.630035400391,-36.2302742004395,6.49760437011719,21.3885917663574" Weight="1" />
+    <Link Source="@51" Target="@23" Category="References" Weight="1" />
+    <Link Source="@51" Target="@30" Category="References" Weight="1" />
+    <Link Source="@52" Target="@135" Category="CodeSchema_FieldWrite" Bounds="295.078796386719,-547.001098632813,94.8227844238281,27.4937133789063" Weight="1" />
+    <Link Source="@52" Target="@136" Category="CodeSchema_FieldWrite" Bounds="171.587905883789,-547.001098632813,52.5137786865234,26.0059204101563" Weight="1" />
+    <Link Source="@52" Target="@23" Category="References" Weight="1" />
+    <Link Source="@52" Target="@32" Category="References" Weight="1" />
+    <Link Source="@52" Target="@60" Category="CodeSchema_FieldWrite" Bounds="253.327560424805,-547.001098632813,4.93272399902344,21.2334594726563" Weight="1" />
+    <Link Source="@52" Target="@62" Category="CodeSchema_FieldWrite" Bounds="300.702178955078,-551.231689453125,233.109649658203,33.8094482421875" Weight="1" />
+    <Link Source="@53" Target="@120" Category="CodeSchema_FieldWrite" Bounds="136.322601318359,-943.217895507813,71.0582580566406,27.2357788085938" Weight="1" />
+    <Link Source="@53" Target="@129" Category="CodeSchema_FieldWrite" Bounds="240.053848266602,-942.761047363281,0,21" Weight="1" />
+    <Link Source="@53" Target="@23" Category="References" Weight="1" />
+    <Link Source="@53" Target="@32" Category="References" Weight="1" />
+    <Link Source="@53" Target="@84" Category="CodeSchema_FieldWrite" Bounds="267.888031005859,-942.761047363281,56.1749572753906,26.1962890625" Weight="1" />
+    <Link Source="@54" Target="@103" Category="CodeSchema_FieldWrite" Bounds="577.833251953125,-319.108520507813,63.5321044921875,26.5317687988281" Weight="1" />
+    <Link Source="@54" Target="@119" Category="CodeSchema_FieldWrite" Bounds="449.86083984375,-319.108520507813,65.1135864257813,26.5967407226563" Weight="1" />
+    <Link Source="@54" Target="@19" Category="References" Weight="1" />
+    <Link Source="@54" Target="@27" Category="References" Weight="1" />
+    <Link Source="@54" Target="@85" Category="CodeSchema_FieldWrite" Bounds="581.63671875,-324.522003173828,170.51123046875,36.9837341308594" Weight="1" />
+    <Link Source="@54" Target="@97" Category="CodeSchema_FieldWrite" Bounds="546.751770019531,-319.108520507813,0,21" Weight="1" />
+    <Link Source="@55" Target="@7" Category="CodeSchema_Calls" Bounds="753.957336425781,-88.5417861938477,44.240478515625,80.1688270568848" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@55" Target="@98" Category="CodeSchema_FieldWrite" Bounds="769.266174316406,-88.5417861938477,28.5177612304688,24.1796264648438" Weight="1" />
+    <Link Source="@56" Target="@101" Category="CodeSchema_FieldWrite" Bounds="710.196960449219,-886.80078125,56.6990966796875,26.2221069335938" Weight="1" />
+    <Link Source="@56" Target="@19" Category="References" Weight="1" />
+    <Link Source="@56" Target="@23" Category="References" Weight="1" />
+    <Link Source="@56" Target="@36" Category="References" Weight="1" />
+    <Link Source="@56" Target="@61" Category="CodeSchema_FieldWrite" Bounds="601.379577636719,-886.80078125,133.043273925781,28.5252685546875" Weight="1" />
+    <Link Source="@56" Target="@86" Category="CodeSchema_FieldWrite" Bounds="821.636535644531,-886.80078125,53.5584716796875,26.06201171875" Weight="1" />
+    <Link Source="@56" Target="@95" Category="CodeSchema_FieldWrite" Bounds="794.962158203125,-886.80078125,0,21" Weight="1" />
+    <Link Source="@57" Target="@100" Category="CodeSchema_FieldWrite" Bounds="979.668334960938,-355.875732421875,0,21" Weight="1" />
+    <Link Source="@58" Target="@114" Category="CodeSchema_Calls" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@58" Target="@117" Category="CodeSchema_FieldRead" Bounds="1227.96215820313,-942.760803222656,0,21" Weight="3">
+      <Category Ref="CodeSchema_FieldWrite" />
+    </Link>
+    <Link Source="@58" Target="@130" Category="CodeSchema_FieldRead" Bounds="1248.37390136719,-942.760803222656,67.5882568359375,76.9600219726563" Weight="2" />
+    <Link Source="@58" Target="@134" Category="CodeSchema_Calls" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@58" Target="@138" Category="CodeSchema_Calls" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@58" Target="@36" Category="References" Weight="3" />
+    <Link Source="@58" Target="@70" Category="CodeSchema_Calls" Bounds="1139.96215820313,-942.760803222656,67.5882568359375,77.4400024414063" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@58" Target="@81" Category="CodeSchema_Calls" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@58" Target="@91" Category="CodeSchema_Calls" Bounds="1076.1337890625,-942.760803222656,103.3505859375,27.6722412109375" Weight="1" />
+    <Link Source="@59" Target="@100" Category="CodeSchema_FieldRead" Bounds="1046.99755859375,-355.951080322266,127.32763671875,28.1630859375" Weight="2">
+      <Category Ref="CodeSchema_FieldWrite" />
+    </Link>
+    <Link Source="@59" Target="@32" Category="References" Weight="1" />
+    <Link Source="@59" Target="@71" Category="CodeSchema_Calls" Bounds="1232.66833496094,-355.875732421875,0,77.4399719238281" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@59" Target="@92" Category="CodeSchema_Calls" Bounds="1166.71105957031,-355.875732421875,43.68994140625,25.4675598144531" Weight="1" />
+    <Link Source="@6" Target="@19" Category="Contains" FetchingParent="@6" />
+    <Link Source="@6" Target="@21" Category="Contains" FetchingParent="@6" />
+    <Link Source="@6" Target="@23" Category="Contains" FetchingParent="@6" />
+    <Link Source="@6" Target="@27" Category="Contains" FetchingParent="@6" />
+    <Link Source="@6" Target="@30" Category="Contains" FetchingParent="@6" />
+    <Link Source="@6" Target="@32" Category="Contains" FetchingParent="@6" />
+    <Link Source="@6" Target="@36" Category="Contains" FetchingParent="@6" />
+    <Link Source="@6" Target="@40" Category="Contains" FetchingParent="@6" />
+    <Link Source="@60" Target="@23" Category="References" Weight="1" />
+    <Link Source="@61" Target="@23" Category="References" Weight="1" />
+    <Link Source="@62" Target="@23" Category="References" Weight="1" />
+    <Link Source="@76" Target="@110" Category="CodeSchema_Calls" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@76" Target="@113" Category="CodeSchema_Calls" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@76" Target="@125" Category="CodeSchema_FieldRead" Bounds="910.406799316406,-658.921020507813,355.905334472656,148.206970214844" Weight="3" />
+    <Link Source="@76" Target="@126" Category="CodeSchema_Calls" IsTargetVirtualized="True" Weight="2" />
+    <Link Source="@76" Target="@128" Category="CodeSchema_FieldWrite" Bounds="1058.93237304688,-658.921020507813,42.3797607421875,80.0358276367188" Weight="3" />
+    <Link Source="@76" Target="@133" Category="CodeSchema_Calls" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@76" Target="@135" Category="CodeSchema_FieldRead" Bounds="464.774291992188,-660.169677734375,540.120544433594,137.214538574219" Weight="5" />
+    <Link Source="@76" Target="@19" Category="References" Weight="5" />
+    <Link Source="@76" Target="@23" Category="References" Weight="2" />
+    <Link Source="@76" Target="@32" Category="References" Weight="8" />
+    <Link Source="@76" Target="@67" Category="CodeSchema_Calls" Bounds="440.128723144531,-659.829895019531,565.050720214844,81.5685424804688" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@76" Target="@73" Category="CodeSchema_FieldWrite" Bounds="1110.47424316406,-658.921020507813,55.48583984375,78.607177734375" Weight="2" />
+    <Link Source="@76" Target="@79" Category="CodeSchema_Calls" IsTargetVirtualized="True" Weight="2" />
+    <Link Source="@76" Target="@89" Category="CodeSchema_Calls" Bounds="383.373413085938,-659.090881347656,622.962036132813,30.9248657226563" Weight="1" />
+    <Link Source="@76" Target="@93" Category="CodeSchema_Calls" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@77" Target="@102" Category="CodeSchema_Calls" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@77" Target="@123" Category="CodeSchema_Calls" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@77" Target="@142" Category="CodeSchema_Calls" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@77" Target="@23" Category="References" Weight="2" />
+    <Link Source="@77" Target="@30" Category="References" Weight="9" />
+    <Link Source="@77" Target="@40" Category="References" Weight="4" />
+    <Link Source="@77" Target="@63" Category="CodeSchema_Calls" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@77" Target="@69" Category="CodeSchema_Calls" Bounds="938.610290527344,-88.5417861938477,114.902770996094,28.3258171081543" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@77" Target="@7" Category="CodeSchema_Calls" Bounds="841.716857910156,-88.5417861938477,44.240478515625,80.1688270568848" IsTargetVirtualized="True" Weight="4" />
+    <Link Source="@77" Target="@72" Category="CodeSchema_Calls" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@77" Target="@74" Category="CodeSchema_FieldWrite" Bounds="905.905151367188,-88.5417861938477,38.560791015625,25.0914077758789" Weight="1" />
+    <Link Source="@77" Target="@75" Category="CodeSchema_Calls" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@77" Target="@80" Category="CodeSchema_Calls" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@77" Target="@83" Category="CodeSchema_Calls" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@77" Target="@87" Category="CodeSchema_Calls" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@77" Target="@98" Category="CodeSchema_FieldRead" Bounds="842.130798339844,-88.5417861938477,28.5177612304688,24.1796264648438" Weight="4" />
+    <Link Source="@77" Target="@99" Category="CodeSchema_Calls" Bounds="944.134033203125,-93.3142242431641,246.59423828125,36.970458984375" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@88" Target="@116" Category="CodeSchema_FieldWrite" Bounds="146.546478271484,-38.6495742797852,123.923797607422,30.2828588485718" Weight="1" />
+    <Link Source="@88" Target="@124" Category="CodeSchema_FieldWrite" Bounds="239.480834960938,-36.2302742004395,49.3872375488281,25.8290586471558" Weight="1" />
+    <Link Source="@88" Target="@143" Category="CodeSchema_FieldWrite" Bounds="305.73876953125,-36.2302742004395,4.9327392578125,21.2334423065186" Weight="1" />
+    <Link Source="@88" Target="@23" Category="References" Weight="12" />
+    <Link Source="@88" Target="@30" Category="References" Weight="9" />
+    <Link Source="@88" Target="@40" Category="References" Weight="11" />
+    <Link Source="@88" Target="@66" Category="CodeSchema_Calls" Bounds="338.273712158203,-36.2302742004395,49.7765502929688,26.2782554626465" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@89" Target="@125" Category="CodeSchema_FieldRead" Bounds="336.122955322266,-602.961059570313,408.581268310547,84.822265625" Weight="1" />
+    <Link Source="@89" Target="@136" Category="CodeSchema_FieldWrite" Bounds="137.312194824219,-605.526916503906,150.758239746094,79.5258178710938" Weight="1" />
+    <Link Source="@89" Target="@19" Category="References" Weight="14" />
+    <Link Source="@89" Target="@23" Category="References" Weight="14" />
+    <Link Source="@89" Target="@32" Category="References" Weight="11" />
+    <Link Source="@89" Target="@40" Category="References" Weight="3" />
+    <Link Source="@89" Target="@41" Category="CodeSchema_Calls" Bounds="374.585540771484,-607.81494140625,176.759735107422,33.1928100585938" Weight="1" />
+    <Link Source="@89" Target="@60" Category="CodeSchema_FieldWrite" Bounds="180.422790527344,-603.629333496094,108.728454589844,82.0244140625" Weight="1" />
+    <Link Source="@89" Target="@67" Category="CodeSchema_Calls" Bounds="351.491973876953,-602.961059570313,39.8173217773438,25.6112060546875" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@89" Target="@94" Category="CodeSchema_FieldWrite" Bounds="114.72607421875,-606.83740234375,173.312774658203,36.4608154296875" Weight="1" />
+    <Link Source="@9" Target="@116" Category="Contains" FetchingParent="@9" />
+    <Link Source="@9" Target="@124" Category="Contains" FetchingParent="@9" />
+    <Link Source="@9" Target="@127" Category="Contains" FetchingParent="@9" />
+    <Link Source="@9" Target="@143" Category="Contains" FetchingParent="@9" />
+    <Link Source="@9" Target="@46" Category="Contains" FetchingParent="@9" />
+    <Link Source="@9" Target="@47" Category="Contains" FetchingParent="@9" />
+    <Link Source="@9" Target="@49" Category="Contains" FetchingParent="@9" />
+    <Link Source="@9" Target="@51" Category="Contains" FetchingParent="@9" />
+    <Link Source="@9" Target="@66" Category="Contains" FetchingParent="@9" />
+    <Link Source="@9" Target="@88" Category="Contains" FetchingParent="@9" />
+    <Link Source="@90" Target="@103" Category="CodeSchema_FieldWrite" Bounds="457.563415527344,-322.215698242188,164.965881347656,34.0645446777344" Weight="1" />
+    <Link Source="@90" Target="@104" Category="CodeSchema_Calls" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@90" Target="@106" Category="CodeSchema_FieldRead" Bounds="327.25390625,-319.108520507813,55.1275634765625,26.1435241699219" Weight="2">
+      <Category Ref="CodeSchema_FieldWrite" />
+    </Link>
+    <Link Source="@90" Target="@119" Category="CodeSchema_FieldWrite" Bounds="409.751739501953,-319.108520507813,0,21" Weight="1" />
+    <Link Source="@90" Target="@140" Category="CodeSchema_FieldRead" Bounds="235.123016357422,-319.809234619141,127.890106201172,33.5997009277344" Weight="2">
+      <Category Ref="CodeSchema_FieldWrite" />
+    </Link>
+    <Link Source="@90" Target="@19" Category="References" Weight="16" />
+    <Link Source="@90" Target="@23" Category="References" Weight="12" />
+    <Link Source="@90" Target="@27" Category="References" Weight="11" />
+    <Link Source="@90" Target="@32" Category="References" Weight="2" />
+    <Link Source="@90" Target="@40" Category="References" Weight="10" />
+    <Link Source="@90" Target="@68" Category="CodeSchema_Calls" Bounds="145.26838684082,-323.956176757813,216.67170715332,36.8539428710938" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@90" Target="@97" Category="CodeSchema_FieldWrite" Bounds="441.529083251953,-319.108520507813,65.1135864257813,26.5967407226563" Weight="1" />
+    <Link Source="@91" Target="@101" Category="CodeSchema_FieldRead" Bounds="732.260070800781,-888.250244140625,212.122192382813,33.6575317382813" Weight="2">
+      <Category Ref="CodeSchema_FieldWrite" />
+    </Link>
+    <Link Source="@91" Target="@130" Category="CodeSchema_FieldRead" Bounds="1087.85168457031,-886.80078125,169.552734375,31.9467163085938" Weight="2">
+      <Category Ref="CodeSchema_FieldWrite" />
+    </Link>
+    <Link Source="@91" Target="@19" Category="References" Weight="16" />
+    <Link Source="@91" Target="@23" Category="References" Weight="19" />
+    <Link Source="@91" Target="@32" Category="References" Weight="8" />
+    <Link Source="@91" Target="@36" Category="References" Weight="19" />
+    <Link Source="@91" Target="@40" Category="References" Weight="4" />
+    <Link Source="@91" Target="@61" Category="CodeSchema_FieldWrite" Bounds="602.651245117188,-892.483947753906,341.299255371094,36.0216064453125" Weight="1" />
+    <Link Source="@91" Target="@70" Category="CodeSchema_Calls" Bounds="1047.0283203125,-886.80078125,57.7369384765625,26.7021484375" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@91" Target="@82" Category="CodeSchema_Calls" Bounds="1018.96215820313,-886.80078125,0,21.47998046875" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@91" Target="@86" Category="CodeSchema_FieldWrite" Bounds="943.251342773438,-886.80078125,50.4281005859375,25.8895263671875" Weight="2" />
+    <Link Source="@91" Target="@95" Category="CodeSchema_FieldWrite" Bounds="844.296020507813,-886.80078125,122.709045410156,30.6553344726563" Weight="1" />
+    <Link Source="@92" Target="@137" Category="CodeSchema_FieldWrite" Bounds="1109.1259765625,-299.915740966797,17.5684814453125,22.863525390625" Weight="1" />
+    <Link Source="@92" Target="@32" Category="References" Weight="9" />
+    <Link Source="@92" Target="@71" Category="CodeSchema_Calls" Bounds="1158.93566894531,-299.915740966797,44.513427734375,25.9475708007813" IsTargetVirtualized="True" Weight="1" />
+    <Link Source="@94" Target="@19" Category="References" Weight="1" />
+    <Link Source="@95" Target="@19" Category="References" Weight="1" />
+    <Link Source="@96" Target="@19" Category="References" Bounds="346.451607755533,409.077907100038,5.88116701567509,116.8186800803" IsSourceVirtualized="True" Weight="4" />
+    <Link Source="@97" Target="@19" Category="References" Weight="1" />
+    <Link Source="@98" Target="@7" Category="References" Bounds="819.957336425781,-32.5817832946777,0,21.0000009536743" Weight="1" />
+  </Links>
+  <Categories>
+    <Category Id="CodeSchema_Assembly" Label="Assembly" BasedOn="File" CanBeDataDriven="True" DefaultAction="Microsoft.Contains" Icon="CodeSchema_Assembly" NavigationActionLabel="Assemblies" />
+    <Category Id="CodeSchema_Calls" Label="Calls" CanBeDataDriven="True" CanLinkedNodesBeDataDriven="True" IncomingActionLabel="Called By" OutgoingActionLabel="Calls" />
+    <Category Id="CodeSchema_Class" Label="Class" BasedOn="CodeSchema_Type" CanBeDataDriven="True" DefaultAction="Node:Both:CodeSchema_Member" Icon="CodeSchema_Class" NavigationActionLabel="Classes" />
+    <Category Id="CodeSchema_Field" Label="Field" BasedOn="CodeSchema_Member" CanBeDataDriven="True" DefaultAction="Microsoft.Contains" Icon="CodeSchema_Field" NavigationActionLabel="Fields" />
+    <Category Id="CodeSchema_FieldRead" Label="Field Read" BasedOn="CodeSchema_FieldReference" CanBeDataDriven="True" CanLinkedNodesBeDataDriven="True" IncomingActionLabel="Read By" OutgoingActionLabel="Reads Fields" />
+    <Category Id="CodeSchema_FieldReference" Label="Field Reference" CanBeDataDriven="True" CanLinkedNodesBeDataDriven="True" IncomingActionLabel="Referenced By" OutgoingActionLabel="References Fields" />
+    <Category Id="CodeSchema_FieldWrite" Label="Field Write" BasedOn="CodeSchema_FieldReference" CanBeDataDriven="True" CanLinkedNodesBeDataDriven="True" IncomingActionLabel="Written By" OutgoingActionLabel="Writes Fields" />
+    <Category Id="CodeSchema_Member" Label="Member" CanBeDataDriven="True" DefaultAction="Microsoft.Contains" Icon="CodeSchema_Field" NavigationActionLabel="Members" />
+    <Category Id="CodeSchema_Method" Label="Method" BasedOn="CodeSchema_Member" CanBeDataDriven="True" DefaultAction="Link:Forward:CodeSchema_Calls" Icon="CodeSchema_Method" NavigationActionLabel="Methods" />
+    <Category Id="CodeSchema_Namespace" Label="Namespace" CanBeDataDriven="True" DefaultAction="Node:Both:CodeSchema_Type" Icon="CodeSchema_Namespace" NavigationActionLabel="Namespaces" />
+    <Category Id="CodeSchema_Property" Label="Property" BasedOn="CodeSchema_Member" CanBeDataDriven="True" DefaultAction="Microsoft.Contains" Icon="CodeSchema_Property" NavigationActionLabel="Properties" />
+    <Category Id="CodeSchema_ReturnTypeLink" Label="Return" CanBeDataDriven="True" CanLinkedNodesBeDataDriven="True" IncomingActionLabel="Return types" OutgoingActionLabel="Return types" />
+    <Category Id="CodeSchema_Type" Label="Type" CanBeDataDriven="True" DefaultAction="Node:Both:CodeSchema_Member" Icon="CodeSchema_Class" NavigationActionLabel="Types" />
+    <Category Id="Contains" Label="Contains" Description="Whether the source of the link contains the target object" CanBeDataDriven="False" CanLinkedNodesBeDataDriven="True" IncomingActionLabel="Contained By" IsContainment="True" OutgoingActionLabel="Contains" />
+    <Category Id="File" Label="File" CanBeDataDriven="True" DefaultAction="Microsoft.Contains" Icon="File" NavigationActionLabel="Files" />
+    <Category Id="References" Label="References" CanBeDataDriven="True" CanLinkedNodesBeDataDriven="True" IncomingActionLabel="Referenced By" OutgoingActionLabel="References" />
+  </Categories>
+  <Properties>
+    <Property Id="AssemblyTimestamp" DataType="System.DateTime" />
+    <Property Id="Bounds" DataType="System.Windows.Rect" />
+    <Property Id="CanBeDataDriven" Label="CanBeDataDriven" Description="CanBeDataDriven" DataType="System.Boolean" />
+    <Property Id="CanLinkedNodesBeDataDriven" Label="CanLinkedNodesBeDataDriven" Description="CanLinkedNodesBeDataDriven" DataType="System.Boolean" />
+    <Property Id="CodeSchemaProperty_IsConstructor" Label="Is Constructor" Description="Flag to indicate the method is a constructor" DataType="System.Boolean" />
+    <Property Id="CodeSchemaProperty_IsPrivate" Label="Is Private" Description="Flag to indicate the scope is Private" DataType="System.Boolean" />
+    <Property Id="CodeSchemaProperty_IsPublic" Label="Is Public" Description="Flag to indicate the scope is Public" DataType="System.Boolean" />
+    <Property Id="CodeSchemaProperty_IsSpecialName" Label="Is Special Name" Description="Flag to indicate the method is treated in a special way by some compilers" DataType="System.Boolean" />
+    <Property Id="CodeSchemaProperty_StrongName" Label="StrongName" Description="StrongName" DataType="System.String" />
+    <Property Id="CommonLabel" DataType="System.String" />
+    <Property Id="DataVirtualized" Label="Data Virtualized" Description="If true, the graph can contain nodes and links that represent data for virtualized nodes/links (i.e. not actually created in the graph)." DataType="System.Boolean" />
+    <Property Id="DefaultAction" Label="DefaultAction" Description="DefaultAction" DataType="System.String" />
+    <Property Id="DelayedChildNodesState" Label="Delayed Child Nodes State" Description="Unspecified if the delayed child nodes state is not specified. NotFetched if the group contains child nodes that are not fetched into the graph yet. Fetched if the group has all its delayed child nodes already fetched." DataType="Microsoft.VisualStudio.GraphModel.DelayedDataState" />
+    <Property Id="DelayedCrossGroupLinksState" Label="Delayed Cross-Group Links State" Description="Unspecified if the delayed cross-group links state is not specified. NotFetched if delayed cross-group links on this node are not fetched into the graph yet. Fetched if all delayed cross-group links have already fetched." DataType="Microsoft.VisualStudio.GraphModel.DelayedDataState" />
+    <Property Id="Expression" DataType="System.String" />
+    <Property Id="FetchedChildrenCount" DataType="System.Int32" />
+    <Property Id="FetchingParent" DataType="Microsoft.VisualStudio.GraphModel.GraphNodeId" />
+    <Property Id="FilePath" Label="File Path" Description="File Path" DataType="System.String" />
+    <Property Id="GraphDirection" DataType="Microsoft.VisualStudio.Diagrams.Layout.LayoutOrientation" />
+    <Property Id="Group" Label="Group" Description="Display the node as a group" DataType="Microsoft.VisualStudio.GraphModel.GraphGroupStyle" />
+    <Property Id="GroupLabel" DataType="System.String" />
+    <Property Id="Icon" Label="Icon" Description="Icon" DataType="System.String" />
+    <Property Id="IncomingActionLabel" Label="IncomingActionLabel" Description="IncomingActionLabel" DataType="System.String" />
+    <Property Id="IsContainment" DataType="System.Boolean" />
+    <Property Id="IsEnabled" DataType="System.Boolean" />
+    <Property Id="IsSourceVirtualized" Label="Link Source Virtualized" Description="If true, the link source end contains data for virtualized nodes/links (i.e. not actually created in the graph)." DataType="System.Boolean" />
+    <Property Id="IsTargetVirtualized" Label="Link Target Virtualized" Description="If true, the link target end contains data for virtualized nodes/links (i.e. not actually created in the graph)." DataType="System.Boolean" />
+    <Property Id="Label" Label="Label" Description="Displayable label of an Annotatable object" DataType="System.String" />
+    <Property Id="Layout" DataType="System.String" />
+    <Property Id="LayoutSettings" DataType="Microsoft.VisualStudio.Diagrams.View.GroupLayoutStyle" />
+    <Property Id="NavigationActionLabel" Label="NavigationActionLabel" Description="NavigationActionLabel" DataType="System.String" />
+    <Property Id="OutgoingActionLabel" Label="OutgoingActionLabel" Description="OutgoingActionLabel" DataType="System.String" />
+    <Property Id="TargetType" DataType="System.Type" />
+    <Property Id="UseManualLocation" DataType="System.Boolean" />
+    <Property Id="Value" DataType="System.String" />
+    <Property Id="ValueLabel" DataType="System.String" />
+    <Property Id="Visibility" Label="Visibility" Description="Defines whether a node in the graph is visible or not" DataType="System.Windows.Visibility" />
+    <Property Id="Weight" Label="Weight" Description="Weight" DataType="System.Double" />
+    <Property Id="ZoomLevel" DataType="System.String" />
+  </Properties>
+  <QualifiedNames>
+    <Name Id="Assembly" Label="Assembly" ValueType="Uri" />
+    <Name Id="Member" Label="Member" ValueType="System.Object" />
+    <Name Id="Name" Label="Name" ValueType="System.String" />
+    <Name Id="Namespace" Label="Namespace" ValueType="System.String" />
+    <Name Id="OverloadingParameters" Label="Parameter" ValueType="Microsoft.VisualStudio.GraphModel.GraphNodeIdCollection" Formatter="NameValueNoEscape" />
+    <Name Id="ParentType" Label="Parent Type" ValueType="System.Object" />
+    <Name Id="Type" Label="Type" ValueType="System.Object" />
+  </QualifiedNames>
+  <IdentifierAliases>
+    <Alias n="1" Uri="Assembly=$(0673f5ec-638a-434f-a24c-c74ee0bd2d7e.OutputPathUri)" />
+    <Alias n="2" Id="(@1)" />
+    <Alias n="3" Id="Namespace=ChessTournament.Components.Pages" />
+    <Alias n="4" Id="(@1 @3)" />
+    <Alias n="5" Id="Namespace=ChessTournament.Entities" />
+    <Alias n="6" Id="(@1 @5)" />
+    <Alias n="7" Id="(@1 @3 Type=(Name=RegisterModel ParentType=Register))" />
+    <Alias n="8" Id="Type=AdminUsers" />
+    <Alias n="9" Id="(@1 @3 @8)" />
+    <Alias n="10" Id="Type=ArbiterPanel" />
+    <Alias n="11" Id="(@1 @3 @10)" />
+    <Alias n="12" Id="Type=Home" />
+    <Alias n="13" Id="(@1 @3 @12)" />
+    <Alias n="14" Id="Type=Leaderboard" />
+    <Alias n="15" Id="(@1 @3 @14)" />
+    <Alias n="16" Id="Type=Login" />
+    <Alias n="17" Id="(@1 @3 @16)" />
+    <Alias n="18" Id="Type=Match" />
+    <Alias n="19" Id="(@1 @5 @18)" />
+    <Alias n="20" Id="Type=MatchResultView" />
+    <Alias n="21" Id="(@1 @5 @20)" />
+    <Alias n="22" Id="Type=Player" />
+    <Alias n="23" Id="(@1 @5 @22)" />
+    <Alias n="24" Id="Type=Profile" />
+    <Alias n="25" Id="(@1 @3 @24)" />
+    <Alias n="26" Id="Type=RatingHistory" />
+    <Alias n="27" Id="(@1 @5 @26)" />
+    <Alias n="28" Id="Type=Register" />
+    <Alias n="29" Id="(@1 @3 @28)" />
+    <Alias n="30" Id="(@1 @5 Type=Role)" />
+    <Alias n="31" Id="Type=Tournament" />
+    <Alias n="32" Id="(@1 @5 @31)" />
+    <Alias n="33" Id="Type=TournamentDetails" />
+    <Alias n="34" Id="(@1 @3 @33)" />
+    <Alias n="35" Id="Type=TournamentParticipant" />
+    <Alias n="36" Id="(@1 @5 @35)" />
+    <Alias n="37" Id="Type=Tournaments" />
+    <Alias n="38" Id="(@1 @3 @37)" />
+    <Alias n="39" Id="Type=UserAccount" />
+    <Alias n="40" Id="(@1 @5 @39)" />
+    <Alias n="41" Id="(@1 @3 @10 Member=(Name=LoadTournamentParticipants OverloadingParameters=[(@1 Namespace=ChessTournament.Data Type=AppDbContext)]))" />
+    <Alias n="42" Uri="Assembly=$(ProgramFilesUri)/dotnet/packs/Microsoft.AspNetCore.App.Ref/10.0.12/ref/net10.0/Microsoft.AspNetCore.Components.dll" />
+    <Alias n="43" Id="(@1 @3 @10 Member=(Name=OnTournamentChanged OverloadingParameters=[(@42 Namespace=Microsoft.AspNetCore.Components Type=ChangeEventArgs)]))" />
+    <Alias n="44" Uri="Assembly=$(ProgramFilesUri)/dotnet/packs/Microsoft.NETCore.App.Ref/10.0.12/ref/net10.0/System.Runtime.dll" />
+    <Alias n="45" Id="(@1 @3 @10 Member=(Name=DeleteMatch OverloadingParameters=[(@44 Namespace=System Type=UInt32)]))" />
+    <Alias n="46" Id="(@1 @3 @8 Member=(Name=DeleteUser OverloadingParameters=[(@44 Namespace=System Type=UInt32)]))" />
+    <Alias n="47" Id="(@1 @3 @8 Member=(Name=UpdateRole OverloadingParameters=[(@44 Namespace=System Type=UInt32),(@44 Namespace=System Type=Byte)]))" />
+    <Alias n="48" Id="(@1 @3 @10 Member=(Name=SaveResult OverloadingParameters=[(@44 Namespace=System Type=UInt32),(@44 Namespace=System Type=Decimal)]))" />
+    <Alias n="49" Id="(@1 @3 @8 Member=(Name=UpdateRating OverloadingParameters=[(@44 Namespace=System Type=UInt32),(@44 Namespace=System Type=Decimal)]))" />
+    <Alias n="50" Id="Member=.ctor" />
+    <Alias n="51" Id="(@1 @3 @8 @50)" />
+    <Alias n="52" Id="(@1 @3 @10 @50)" />
+    <Alias n="53" Id="(@1 @3 @12 @50)" />
+    <Alias n="54" Id="(@1 @3 @24 @50)" />
+    <Alias n="55" Id="(@1 @3 @28 @50)" />
+    <Alias n="56" Id="(@1 @3 @33 @50)" />
+    <Alias n="57" Id="(@1 @3 @37 @50)" />
+    <Alias n="58" Id="(@1 @3 @33 Member=AddPlayerToTournament)" />
+    <Alias n="59" Id="(@1 @3 @37 Member=AddTournament)" />
+    <Alias n="60" Id="(@1 @3 @10 Member=allPlayers)" />
+    <Alias n="61" Id="(@1 @3 @33 Member=availablePlayers)" />
+    <Alias n="62" Id="(@1 @3 @10 Member=availablePlayersToRegister)" />
+    <Alias n="63" Id="(@1 @5 @22 Member=CurrentRating)" />
+    <Alias n="64" Id="(@1 @3 @24 Member=currentUserId)" />
+    <Alias n="65" Id="Member=DbFactory" />
+    <Alias n="66" Id="(@1 @3 @8 @65)" />
+    <Alias n="67" Id="(@1 @3 @10 @65)" />
+    <Alias n="68" Id="(@1 @3 @24 @65)" />
+    <Alias n="69" Id="(@1 @3 @28 @65)" />
+    <Alias n="70" Id="(@1 @3 @33 @65)" />
+    <Alias n="71" Id="(@1 @3 @37 @65)" />
+    <Alias n="72" Id="(@1 @5 @39 Member=Email)" />
+    <Alias n="73" Id="(@1 @3 @10 Member=errorMessage)" />
+    <Alias n="74" Id="(@1 @3 @28 Member=errorMessage)" />
+    <Alias n="75" Id="(@1 @5 @39 Member=FirstName)" />
+    <Alias n="76" Id="(@1 @3 @10 Member=GenerateRoundRobinMatches)" />
+    <Alias n="77" Id="(@1 @3 @28 Member=HandleRegister)" />
+    <Alias n="78" Id="Member=Id" />
+    <Alias n="79" Id="(@1 @5 @22 @78)" />
+    <Alias n="80" Id="(@1 @5 Type=Role @78)" />
+    <Alias n="81" Id="(@1 @5 @31 @78)" />
+    <Alias n="82" Id="(@1 @3 @33 @78)" />
+    <Alias n="83" Id="(@1 @5 @39 @78)" />
+    <Alias n="84" Id="(@1 @3 @12 Member=isLoading)" />
+    <Alias n="85" Id="(@1 @3 @24 Member=isLoading)" />
+    <Alias n="86" Id="(@1 @3 @33 Member=isLoading)" />
+    <Alias n="87" Id="(@1 @5 @39 Member=LastName)" />
+    <Alias n="88" Id="(@1 @3 @8 Member=LoadData)" />
+    <Alias n="89" Id="(@1 @3 @10 Member=LoadData)" />
+    <Alias n="90" Id="(@1 @3 @24 Member=LoadProfile)" />
+    <Alias n="91" Id="(@1 @3 @33 Member=LoadTournamentData)" />
+    <Alias n="92" Id="(@1 @3 @37 Member=LoadTournaments)" />
+    <Alias n="93" Id="(@1 @5 @18 Member=MatchDate)" />
+    <Alias n="94" Id="(@1 @3 @10 Member=matches)" />
+    <Alias n="95" Id="(@1 @3 @33 Member=matches)" />
+    <Alias n="96" Id="(@1 @5 @31 Member=Matches)" />
+    <Alias n="97" Id="(@1 @3 @24 Member=matchHistory)" />
+    <Alias n="98" Id="(@1 @3 @28 Member=model)" />
+    <Alias n="99" Id="(@1 @3 @28 Member=Nav)" />
+    <Alias n="100" Id="(@1 @3 @37 Member=newTournament)" />
+    <Alias n="101" Id="(@1 @3 @33 Member=participants)" />
+    <Alias n="102" Id="(@1 @5 @39 Member=PasswordHash)" />
+    <Alias n="103" Id="(@1 @3 @24 Member=phoneInput)" />
+    <Alias n="104" Id="(@1 @5 @39 Member=PhoneNumber)" />
+    <Alias n="105" Id="(@1 @3 @24 Member=phoneStatus)" />
+    <Alias n="106" Id="(@1 @3 @24 Member=player)" />
+    <Alias n="107" Id="(@1 @5 @26 Member=Player)" />
+    <Alias n="108" Id="(@1 @5 @35 Member=Player)" />
+    <Alias n="109" Id="(@1 @5 @18 Member=Player1)" />
+    <Alias n="110" Id="(@1 @5 @18 Member=Player1Id)" />
+    <Alias n="111" Id="(@1 @5 @18 Member=Player1Score)" />
+    <Alias n="112" Id="(@1 @5 @18 Member=Player2)" />
+    <Alias n="113" Id="(@1 @5 @18 Member=Player2Id)" />
+    <Alias n="114" Id="(@1 @5 @35 Member=PlayerId)" />
+    <Alias n="115" Id="(@1 @3 @14 Member=players)" />
+    <Alias n="116" Id="(@1 @3 @8 Member=playersByUserId)" />
+    <Alias n="117" Id="(@1 @3 @33 Member=playerToAddId)" />
+    <Alias n="118" Id="(@1 @3 @10 Member=playerToRegisterId)" />
+    <Alias n="119" Id="(@1 @3 @24 Member=ratingHistory)" />
+    <Alias n="120" Id="(@1 @3 @12 Member=recentTournaments)" />
+    <Alias n="121" Id="(@1 @3 @10 Member=RegisterPlayerToTournament)" />
+    <Alias n="122" Id="(@1 @5 @39 Member=Role)" />
+    <Alias n="123" Id="(@1 @5 @39 Member=RoleId)" />
+    <Alias n="124" Id="(@1 @3 @8 Member=roles)" />
+    <Alias n="125" Id="(@1 @3 @10 Member=selectedTournamentId)" />
+    <Alias n="126" Id="(@1 @5 @31 Member=StartDate)" />
+    <Alias n="127" Id="(@1 @3 @8 Member=statusMessage)" />
+    <Alias n="128" Id="(@1 @3 @10 Member=statusMessage)" />
+    <Alias n="129" Id="(@1 @3 @12 Member=topPlayers)" />
+    <Alias n="130" Id="(@1 @3 @33 Member=tournament)" />
+    <Alias n="131" Id="(@1 @5 @18 Member=Tournament)" />
+    <Alias n="132" Id="(@1 @5 @35 Member=Tournament)" />
+    <Alias n="133" Id="(@1 @5 @18 Member=TournamentId)" />
+    <Alias n="134" Id="(@1 @5 @35 Member=TournamentId)" />
+    <Alias n="135" Id="(@1 @3 @10 Member=tournamentPlayers)" />
+    <Alias n="136" Id="(@1 @3 @10 Member=tournaments)" />
+    <Alias n="137" Id="(@1 @3 @37 Member=tournaments)" />
+    <Alias n="138" Id="(@1 @5 @35 Member=TournamentScore)" />
+    <Alias n="139" Id="(@1 @3 @24 Member=UpdatePhone)" />
+    <Alias n="140" Id="(@1 @3 @24 Member=user)" />
+    <Alias n="141" Id="(@1 @5 @22 Member=User)" />
+    <Alias n="142" Id="(@1 @5 @22 Member=UserId)" />
+    <Alias n="143" Id="(@1 @3 @8 Member=users)" />
+  </IdentifierAliases>
+  <Styles>
+    <Style TargetType="Node" GroupLabel="Results" ValueLabel="True">
+      <Condition Expression="HasCategory('QueryResult')" />
+      <Setter Property="Background" Value="#FFBCFFBE" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Test Project" ValueLabel="Test Project">
+      <Condition Expression="HasCategory('CodeMap_TestProject')" />
+      <Setter Property="Icon" Value="CodeMap_TestProject" />
+      <Setter Property="Background" Value="#FF307A69" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Web Project" ValueLabel="Web Project">
+      <Condition Expression="HasCategory('CodeMap_WebProject')" />
+      <Setter Property="Icon" Value="CodeMap_WebProject" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Windows Store Project" ValueLabel="Windows Store Project">
+      <Condition Expression="HasCategory('CodeMap_WindowsStoreProject')" />
+      <Setter Property="Icon" Value="CodeMap_WindowsStoreProject" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Phone Project" ValueLabel="Phone Project">
+      <Condition Expression="HasCategory('CodeMap_PhoneProject')" />
+      <Setter Property="Icon" Value="CodeMap_PhoneProject" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Portable Library" ValueLabel="Portable Library">
+      <Condition Expression="HasCategory('CodeMap_PortableLibraryProject')" />
+      <Setter Property="Icon" Value="CodeMap_PortableLibraryProject" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="WPF Project" ValueLabel="WPF Project">
+      <Condition Expression="HasCategory('CodeMap_WpfProject')" />
+      <Setter Property="Icon" Value="CodeMap_WpfProject" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="VSIX Project" ValueLabel="VSIX Project">
+      <Condition Expression="HasCategory('CodeMap_VsixProject')" />
+      <Setter Property="Icon" Value="CodeMap_VsixProject" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Modeling Project" ValueLabel="Modeling Project">
+      <Condition Expression="HasCategory('CodeMap_ModelingProject')" />
+      <Setter Property="Icon" Value="CodeMap_ModelingProject" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Assembly" ValueLabel="Has category">
+      <Condition Expression="HasCategory('CodeSchema_Assembly')" />
+      <Setter Property="Background" Value="#FF094167" />
+      <Setter Property="Stroke" Value="#FF094167" />
+      <Setter Property="Icon" Value="CodeSchema_Assembly" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Namespace" ValueLabel="Has category">
+      <Condition Expression="HasCategory('CodeSchema_Namespace')" />
+      <Setter Property="Background" Value="#FF0E619A" />
+      <Setter Property="Stroke" Value="#FF0E619A" />
+      <Setter Property="Icon" Value="CodeSchema_Namespace" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Interface" ValueLabel="Has category">
+      <Condition Expression="HasCategory('CodeSchema_Interface')" />
+      <Setter Property="Background" Value="#FF1382CE" />
+      <Setter Property="Stroke" Value="#FF1382CE" />
+      <Setter Property="Icon" Value="CodeSchema_Interface" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Struct" ValueLabel="Has category">
+      <Condition Expression="HasCategory('CodeSchema_Struct')" />
+      <Setter Property="Background" Value="#FF1382CE" />
+      <Setter Property="Stroke" Value="#FF1382CE" />
+      <Setter Property="Icon" Value="CodeSchema_Struct" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Enumeration" ValueLabel="Has category">
+      <Condition Expression="HasCategory('CodeSchema_Enum')" />
+      <Setter Property="Background" Value="#FF1382CE" />
+      <Setter Property="Stroke" Value="#FF1382CE" />
+      <Setter Property="Icon" Value="CodeSchema_Enum" />
+      <Setter Property="LayoutSettings" Value="List" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Delegate" ValueLabel="Has category">
+      <Condition Expression="HasCategory('CodeSchema_Delegate')" />
+      <Setter Property="Background" Value="#FF1382CE" />
+      <Setter Property="Stroke" Value="#FF1382CE" />
+      <Setter Property="Icon" Value="CodeSchema_Delegate" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Class" ValueLabel="Has category">
+      <Condition Expression="HasCategory('CodeSchema_Type')" />
+      <Setter Property="Background" Value="#FF0E70C0" />
+      <Setter Property="Stroke" Value="#FF0E70C0" />
+      <Setter Property="Icon" Value="CodeSchema_Class" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Property" ValueLabel="Has category">
+      <Condition Expression="HasCategory('CodeSchema_Property')" />
+      <Setter Property="Background" Value="#FFE0E0E0" />
+      <Setter Property="Stroke" Value="#FFE0E0E0" />
+      <Setter Property="Icon" Value="CodeSchema_Property" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Method" ValueLabel="Has category">
+      <Condition Expression="HasCategory('CodeSchema_Method') Or HasCategory('CodeSchema_CallStackUnresolvedMethod')" />
+      <Setter Property="Background" Value="#FFE0E0E0" />
+      <Setter Property="Stroke" Value="#FFE0E0E0" />
+      <Setter Property="Icon" Value="CodeSchema_Method" />
+      <Setter Property="LayoutSettings" Value="List" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Event" ValueLabel="Has category">
+      <Condition Expression="HasCategory('CodeSchema_Event')" />
+      <Setter Property="Background" Value="#FFE0E0E0" />
+      <Setter Property="Stroke" Value="#FFE0E0E0" />
+      <Setter Property="Icon" Value="CodeSchema_Event" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Field" ValueLabel="Has category">
+      <Condition Expression="HasCategory('CodeSchema_Field')" />
+      <Setter Property="Background" Value="#FFE0E0E0" />
+      <Setter Property="Stroke" Value="#FFE0E0E0" />
+      <Setter Property="Icon" Value="CodeSchema_Field" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Out Parameter" ValueLabel="Has category">
+      <Condition Expression="CodeSchemaProperty_IsOut = 'True'" />
+      <Setter Property="Icon" Value="CodeSchema_OutParameter" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Parameter" ValueLabel="Has category">
+      <Condition Expression="HasCategory('CodeSchema_Parameter')" />
+      <Setter Property="Icon" Value="CodeSchema_Parameter" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Local Variable" ValueLabel="Has category">
+      <Condition Expression="HasCategory('CodeSchema_LocalExpression')" />
+      <Setter Property="Icon" Value="CodeSchema_LocalExpression" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Externals" ValueLabel="Has category">
+      <Condition Expression="HasCategory('Externals')" />
+      <Setter Property="Background" Value="#FF424242" />
+      <Setter Property="Stroke" Value="#FF424242" />
+    </Style>
+    <Style TargetType="Link" GroupLabel="Inherits From" ValueLabel="True">
+      <Condition Expression="HasCategory('InheritsFrom')" />
+      <Setter Property="Stroke" Value="#FF00A600" />
+      <Setter Property="StrokeDashArray" Value="2 0" />
+      <Setter Property="DrawArrow" Value="true" />
+    </Style>
+    <Style TargetType="Link" GroupLabel="Implements" ValueLabel="True">
+      <Condition Expression="HasCategory('Implements')" />
+      <Setter Property="Stroke" Value="#8000A600" />
+      <Setter Property="StrokeDashArray" Value="2 2" />
+      <Setter Property="DrawArrow" Value="true" />
+    </Style>
+    <Style TargetType="Link" GroupLabel="Calls" ValueLabel="True">
+      <Condition Expression="HasCategory('CodeSchema_Calls')" />
+      <Setter Property="Stroke" Value="#FFFF00FF" />
+      <Setter Property="StrokeDashArray" Value="2 0" />
+      <Setter Property="DrawArrow" Value="true" />
+    </Style>
+    <Style TargetType="Link" GroupLabel="Function Pointer" ValueLabel="True">
+      <Condition Expression="HasCategory('CodeSchema_FunctionPointer')" />
+      <Setter Property="Stroke" Value="#FFFF00FF" />
+      <Setter Property="StrokeDashArray" Value="2 2" />
+      <Setter Property="DrawArrow" Value="true" />
+    </Style>
+    <Style TargetType="Link" GroupLabel="Field Read" ValueLabel="True">
+      <Condition Expression="HasCategory('CodeSchema_FieldRead')" />
+      <Setter Property="Stroke" Value="#FF00AEEF" />
+      <Setter Property="StrokeDashArray" Value="2 2" />
+      <Setter Property="DrawArrow" Value="true" />
+    </Style>
+    <Style TargetType="Link" GroupLabel="Field Write" ValueLabel="True">
+      <Condition Expression="HasCategory('CodeSchema_FieldWrite')" />
+      <Setter Property="Stroke" Value="#FF00AEEF" />
+      <Setter Property="DrawArrow" Value="true" />
+      <Setter Property="IsHidden" Value="false" />
+    </Style>
+    <Style TargetType="Link" GroupLabel="Inherits From" ValueLabel="True" Visibility="Hidden">
+      <Condition Expression="HasCategory('InheritsFrom') And Target.HasCategory('CodeSchema_Class')" />
+      <Setter Property="TargetDecorator" Value="OpenArrow" />
+    </Style>
+    <Style TargetType="Link" GroupLabel="Implements" ValueLabel="True" Visibility="Hidden">
+      <Condition Expression="HasCategory('Implements') And Target.HasCategory('CodeSchema_Interface')" />
+      <Setter Property="TargetDecorator" Value="OpenArrow" />
+    </Style>
+    <Style TargetType="Link" GroupLabel="Comment Link" ValueLabel="True" Visibility="Hidden">
+      <Condition Expression="Source.HasCategory('Comment')" />
+      <Setter Property="Stroke" Value="#FFE5C365" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Cursor Location Changed" ValueLabel="True" Visibility="Hidden">
+      <Condition Expression="IsCursorLocation" />
+      <Setter Property="IndicatorWest" Value="WestIndicator" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Disabled Breakpoint Location Changed" ValueLabel="True" Visibility="Hidden">
+      <Condition Expression="DisabledBreakpointCount" />
+      <Setter Property="IndicatorWest" Value="WestIndicator" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Enabled Breakpoint Location Changed" ValueLabel="True" Visibility="Hidden">
+      <Condition Expression="EnabledBreakpointCount" />
+      <Setter Property="IndicatorWest" Value="WestIndicator" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Instruction Pointer Location Changed" ValueLabel="True" Visibility="Hidden">
+      <Condition Expression="IsInstructionPointerLocation" />
+      <Setter Property="IndicatorWest" Value="WestIndicator" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Current Callstack Changed" ValueLabel="True" Visibility="Hidden">
+      <Condition Expression="IsCurrentCallstackFrame" />
+      <Setter Property="IndicatorWest" Value="WestIndicator" />
+    </Style>
+    <Style TargetType="Link" GroupLabel="Return" ValueLabel="True" Visibility="Hidden">
+      <Condition Expression="HasCategory('CodeSchema_ReturnTypeLink')" />
+    </Style>
+    <Style TargetType="Link" GroupLabel="References" ValueLabel="True" Visibility="Hidden">
+      <Condition Expression="HasCategory('References')" />
+    </Style>
+    <Style TargetType="Link" GroupLabel="Uses Attribute" ValueLabel="True" Visibility="Hidden">
+      <Condition Expression="HasCategory('CodeSchema_AttributeUse')" />
+    </Style>
+    <Style TargetType="Node" GroupLabel="Solution Folder" ValueLabel="True" Visibility="Hidden">
+      <Condition Expression="HasCategory('CodeMap_SolutionFolder')" />
+      <Setter Property="Background" Value="#FFDEBA83" />
+    </Style>
+    <Style TargetType="Link" GroupLabel="Project Reference" ValueLabel="Project Reference">
+      <Condition Expression="HasCategory('CodeMap_ProjectReference')" />
+      <Setter Property="Stroke" Value="#9A9A9A" />
+      <Setter Property="StrokeDashArray" Value="2 2" />
+      <Setter Property="DrawArrow" Value="true" />
+    </Style>
+    <Style TargetType="Link" GroupLabel="External Reference" ValueLabel="External Reference">
+      <Condition Expression="HasCategory('CodeMap_ExternalReference')" />
+      <Setter Property="Stroke" Value="#9A9A9A" />
+      <Setter Property="StrokeDashArray" Value="2 2" />
+      <Setter Property="DrawArrow" Value="true" />
+    </Style>
+  </Styles>
+  <Paths>
+    <Path Id="0673f5ec-638a-434f-a24c-c74ee0bd2d7e.OutputPath" Value="E:\projs\st\ChessTournament\ChessTournament\bin\Debug\net10.0\ChessTournament.dll" />
+    <Path Id="0673f5ec-638a-434f-a24c-c74ee0bd2d7e.OutputPathUri" Value="file:///E:/projs/st/ChessTournament/ChessTournament/bin/Debug/net10.0/ChessTournament.dll" />
+    <Path Id="ProgramFilesUri" Value="file:///C:/Program Files" />
+  </Paths>
+</DirectedGraph>

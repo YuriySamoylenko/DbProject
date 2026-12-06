@@ -1,0 +1,214 @@
+﻿@page "/tournaments/{Id:int}"
+@rendermode InteractiveServer
+@using ChessTournament.Data
+@using ChessTournament.Entities
+@using Microsoft.AspNetCore.Components.Authorization
+@using Microsoft.EntityFrameworkCore
+@inject IDbContextFactory<AppDbContext> DbFactory
+@inject IJSRuntime JS
+
+@if (isLoading)
+{
+    <p><em>Завантаження даних турніру...</em></p>
+}
+else if (tournament == null)
+{
+    <div class="alert alert-warning">Турнір не знайдено.</div>
+    <a href="/tournaments" class="btn btn-secondary">← Назад до списку</a>
+}
+else
+{
+    <div class="d-flex justify-content-between align-items-center mb-3 d-print-none">
+        <a href="/tournaments" class="btn btn-outline-secondary btn-sm">← Назад до турнірів</a>
+        <button class="btn btn-outline-primary btn-sm" @onclick="PrintReport">Друк / Зберегти PDF</button>
+    </div>
+
+    <div class="card mb-4 p-3">
+        <h3 class="mb-2">@tournament.Name</h3>
+        <div class="d-flex flex-wrap gap-3 text-muted">
+            <span><strong>Рівень:</strong> <span class="badge bg-info text-dark">@tournament.Level</span></span>
+            <span><strong>Періодичність:</strong> @tournament.Periodicity</span>
+            <span><strong>Дати:</strong> @tournament.StartDate.ToShortDateString() – @tournament.EndDate.ToShortDateString()</span>
+            <span><strong>Учасників:</strong> @participants.Count</span>
+            <span><strong>Зіграно матчів:</strong> @matches.Count(m => m.Player1Score.HasValue) / @matches.Count</span>
+        </div>
+    </div>
+
+    <AuthorizeView Roles="Admin,Arbiter">
+        <div class="card mb-4 p-3 d-print-none">
+            <h6>Додати гравця до турніру</h6>
+            <div class="row g-2 align-items-end">
+                <div class="col-md-9">
+                    <select class="form-select" @bind="playerToAddId">
+                        <option value="0">-- Оберіть гравця зі списку --</option>
+                        @foreach (var p in availablePlayers)
+                        {
+                            <option value="@p.Id">@p.User?.FirstName @p.User?.LastName (ELO: @p.CurrentRating.ToString("F0"))</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button class="btn btn-primary w-100" @onclick="AddPlayerToTournament" disabled="@(playerToAddId == 0)">
+                        + Додати гравця
+                    </button>
+                </div>
+            </div>
+        </div>
+    </AuthorizeView>
+
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <h5>Турнірна таблиця</h5>
+            @if (participants.Count == 0)
+            {
+                <p class="text-muted">На цей турнір ще немає зареєстрованих учасників.</p>
+            }
+            else
+            {
+                <table class="table table-striped table-bordered align-middle">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Гравець</th>
+                            <th>ELO</th>
+                            <th>Бали</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < participants.Count; i++)
+                        {
+                            var tp = participants[i];
+                            <tr>
+                                <td>@(i + 1)</td>
+                                <td>@tp.Player?.User?.FirstName @tp.Player?.User?.LastName</td>
+                                <td>@tp.Player?.CurrentRating.ToString("F0")</td>
+                                <td><strong>@tp.TournamentScore.ToString("F1")</strong></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+
+        <div class="col-lg-7">
+            <h5>Результати зустрічей</h5>
+            @if (matches.Count == 0)
+            {
+                <p class="text-muted">Матчі для цього турніру ще не сформовані.</p>
+            }
+            else
+            {
+                <table class="table table-bordered align-middle">
+                    <thead>
+                        <tr>
+                            <th>Дата</th>
+                            <th>Білі</th>
+                            <th>Чорні</th>
+                            <th>Результат</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var m in matches)
+                        {
+                            <tr>
+                                <td class="small text-nowrap">@m.MatchDate.ToString("dd.MM.yyyy HH:mm")</td>
+                                <td>@m.Player1?.User?.FirstName @m.Player1?.User?.LastName</td>
+                                <td>@m.Player2?.User?.FirstName @m.Player2?.User?.LastName</td>
+                                <td class="text-nowrap">
+                                    @if (m.Player1Score.HasValue)
+                                    {
+                                        <span class="badge bg-success">
+                                            @m.Player1Score.Value.ToString("0.#") : @((1.0m - m.Player1Score.Value).ToString("0.#"))
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-light text-dark border">Заплановано</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private bool isLoading = true;
+    private Tournament? tournament;
+    private List<TournamentParticipant> participants = [];
+    private List<Player> availablePlayers = [];
+    private List<Match> matches = [];
+    private uint playerToAddId;
+
+    protected override async Task OnParametersSetAsync() => await LoadTournamentData();
+
+    private async Task LoadTournamentData()
+    {
+        isLoading = true;
+        uint tournamentId = (uint)Id;
+
+        using var db = await DbFactory.CreateDbContextAsync();
+
+        tournament = await db.Tournaments.FirstOrDefaultAsync(t => t.Id == tournamentId);
+
+        if (tournament != null)
+        {
+            participants = await db.TournamentParticipants
+                .Where(tp => tp.TournamentId == tournamentId)
+                .Include(tp => tp.Player).ThenInclude(p => p!.User)
+                .OrderByDescending(tp => tp.TournamentScore)
+                .ThenByDescending(tp => tp.Player!.CurrentRating)
+                .ToListAsync();
+
+            var registeredIds = participants.Select(tp => tp.PlayerId).ToHashSet();
+
+            availablePlayers = await db.Players
+                .Include(p => p.User)
+                .Where(p => !registeredIds.Contains(p.Id))
+                .OrderBy(p => p.User!.LastName)
+                .ToListAsync();
+
+            matches = await db.Matches
+                .Where(m => m.TournamentId == tournamentId)
+                .Include(m => m.Player1).ThenInclude(p => p!.User)
+                .Include(m => m.Player2).ThenInclude(p => p!.User)
+                .OrderBy(m => m.MatchDate)
+                .ToListAsync();
+        }
+
+        isLoading = false;
+    }
+
+    private async Task AddPlayerToTournament()
+    {
+        if (playerToAddId == 0 || tournament == null) return;
+
+        using var db = await DbFactory.CreateDbContextAsync();
+        bool exists = await db.TournamentParticipants
+            .AnyAsync(tp => tp.TournamentId == tournament.Id && tp.PlayerId == playerToAddId);
+
+        if (!exists)
+        {
+            db.TournamentParticipants.Add(new TournamentParticipant
+            {
+                TournamentId = tournament.Id,
+                PlayerId = playerToAddId,
+                TournamentScore = 0.0m
+            });
+            await db.SaveChangesAsync();
+        }
+
+        playerToAddId = 0;
+        await LoadTournamentData();
+    }
+
+    private async Task PrintReport()
+    {
+        await JS.InvokeVoidAsync("window.print");
+    }
+}

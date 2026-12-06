@@ -1,0 +1,219 @@
+﻿@page "/profile"
+@rendermode InteractiveServer
+@using System.Security.Claims
+@using ChessTournament.Data
+@using ChessTournament.Entities
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Components.Authorization
+@using Microsoft.EntityFrameworkCore
+@attribute [Authorize]
+@inject IDbContextFactory<AppDbContext> DbFactory
+@inject AuthenticationStateProvider AuthStateProvider
+
+<h3>Мій профіль</h3>
+
+@if (isLoading)
+{
+    <p><em>Завантаження профілю...</em></p>
+}
+else if (user != null)
+{
+    <div class="row g-4">
+        <div class="col-md-5">
+            <div class="card p-3">
+                <h5>Особисті дані</h5>
+                <p class="mb-1"><strong>Ім'я:</strong> @user.FirstName @user.LastName</p>
+                <p class="mb-1"><strong>Email:</strong> @user.Email</p>
+                @if (player != null)
+                {
+                    <p class="mb-3">
+                        <strong>Поточний рейтинг ELO:</strong>
+                        <span class="badge bg-primary fs-6">@player.CurrentRating.ToString("F0")</span>
+                    </p>
+                }
+
+                <hr />
+                <h6>Контактний телефон</h6>
+                <div class="input-group mb-2">
+                    <input type="text" class="form-control" @bind="phoneInput" placeholder="+380..." />
+                    <button class="btn btn-outline-success" @onclick="UpdatePhone">Зберегти</button>
+                </div>
+                @if (!string.IsNullOrEmpty(phoneStatus))
+                {
+                    <div class="text-success small">@phoneStatus</div>
+                }
+            </div>
+        </div>
+
+        <div class="col-md-7">
+            <div class="card p-3">
+                <h5>Історія зміни рейтингу ELO</h5>
+                @if (ratingHistory.Count == 0)
+                {
+                    <p class="text-muted mb-0">Історія рейтингу поки що порожня.</p>
+                }
+                else
+                {
+                    <table class="table table-sm table-striped mb-0">
+                        <thead>
+                            <tr>
+                                <th>Матч #</th>
+                                <th>Було</th>
+                                <th>Стало</th>
+                                <th>Зміна</th>
+                                <th>Очікуваний бал</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var h in ratingHistory)
+                            {
+                                var diff = h.RatingAfter - h.RatingBefore;
+                                <tr>
+                                    <td>@(h.MatchId.HasValue ? $"#{h.MatchId}" : "—")</td>
+                                    <td>@h.RatingBefore.ToString("F0")</td>
+                                    <td><strong>@h.RatingAfter.ToString("F0")</strong></td>
+                                    <td class="@(diff >= 0 ? "text-success" : "text-danger")">
+                                        @(diff >= 0 ? "+" : "")@diff.ToString("F0")
+                                    </td>
+                                    <td>@h.ExpectedScore.ToString("F2")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+
+        @if (player != null)
+        {
+            <div class="col-12">
+                <div class="card p-3">
+                    <h5>Історія матчів</h5>
+                    @if (matchHistory.Count == 0)
+                    {
+                        <p class="text-muted mb-0">У вас ще немає запланованих або зіграних матчів.</p>
+                    }
+                    else
+                    {
+                        <table class="table table-striped align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Дата</th>
+                                    <th>Турнір</th>
+                                    <th>Фігури</th>
+                                    <th>Суперник</th>
+                                    <th>Результат</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var m in matchHistory)
+                                {
+                                    bool isWhite = m.Player1Id == player.Id;
+                                    var opponent = isWhite ? m.Player2 : m.Player1;
+
+                                    <tr>
+                                        <td class="small text-nowrap">@m.MatchDate.ToString("dd.MM.yyyy HH:mm")</td>
+                                        <td>
+                                            <a href="/tournaments/@m.TournamentId" class="text-decoration-none">
+                                                @m.Tournament?.Name
+                                            </a>
+                                        </td>
+                                        <td>@(isWhite ? "Білі" : "Чорні")</td>
+                                        <td>@opponent?.User?.FirstName @opponent?.User?.LastName</td>
+                                        <td>
+                                            @if (m.Player1Score.HasValue)
+                                            {
+                                                decimal myScore = isWhite ? m.Player1Score.Value : 1.0m - m.Player1Score.Value;
+                                                if (myScore == 1.0m)
+                                                {
+                                                    <span class="badge bg-success">Перемога (1)</span>
+                                                }
+                                                else if (myScore == 0.5m)
+                                                {
+                                                    <span class="badge bg-warning text-dark">Нічия (0.5)</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-danger">Поразка (0)</span>
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-light text-dark border">Заплановано</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    private bool isLoading = true;
+    private uint currentUserId;
+    private UserAccount? user;
+    private Player? player;
+    private List<RatingHistory> ratingHistory = [];
+    private List<Match> matchHistory = [];
+    private string phoneInput = string.Empty;
+    private string? phoneStatus;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        var idClaim = authState.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+        if (uint.TryParse(idClaim, out currentUserId))
+        {
+            await LoadProfile();
+        }
+        isLoading = false;
+    }
+
+    private async Task LoadProfile()
+    {
+        using var db = await DbFactory.CreateDbContextAsync();
+
+        user = await db.UserAccounts
+            .FirstOrDefaultAsync(u => u.Id == currentUserId);
+
+        phoneInput = user?.PhoneNumber ?? string.Empty;
+
+        player = await db.Players
+            .FirstOrDefaultAsync(p => p.UserId == currentUserId);
+
+        if (player != null)
+        {
+            ratingHistory = await db.RatingHistories
+                .Where(h => h.PlayerId == player.Id)
+                .OrderByDescending(h => h.Id)
+                .ToListAsync();
+
+            matchHistory = await db.Matches
+                .Where(m => m.Player1Id == player.Id || m.Player2Id == player.Id)
+                .Include(m => m.Tournament)
+                .Include(m => m.Player1).ThenInclude(p => p!.User)
+                .Include(m => m.Player2).ThenInclude(p => p!.User)
+                .OrderByDescending(m => m.MatchDate)
+                .ToListAsync();
+        }
+    }
+
+    private async Task UpdatePhone()
+    {
+        using var db = await DbFactory.CreateDbContextAsync();
+        var dbUser = await db.UserAccounts.FindAsync(currentUserId);
+        if (dbUser == null) return;
+
+        dbUser.PhoneNumber = phoneInput;
+        await db.SaveChangesAsync();
+
+        phoneStatus = "Номер телефону успішно оновлено.";
+        await LoadProfile();
+    }
+}

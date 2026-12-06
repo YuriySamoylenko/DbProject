@@ -1,0 +1,296 @@
+﻿@page "/arbiter"
+@rendermode InteractiveServer
+@using ChessTournament.Data
+@using ChessTournament.Entities
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.EntityFrameworkCore
+@attribute [Authorize(Roles = "Arbiter,Admin")]
+@inject IDbContextFactory<AppDbContext> DbFactory
+
+<h3>Панель Арбітра: Учасники та матчі</h3>
+
+@if (!string.IsNullOrEmpty(statusMessage))
+{
+    <div class="alert alert-success">@statusMessage</div>
+}
+@if (!string.IsNullOrEmpty(errorMessage))
+{
+    <div class="alert alert-danger">@errorMessage</div>
+}
+
+<div class="card mb-4 p-3">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label fw-bold">1. Оберіть турнір для роботи</label>
+            <select class="form-select" value="@selectedTournamentId" @onchange="OnTournamentChanged">
+                <option value="0">-- Оберіть турнір --</option>
+                @foreach (var t in tournaments)
+                {
+                    <option value="@t.Id">@t.Name (@t.StartDate.ToShortDateString())</option>
+                }
+            </select>
+        </div>
+
+        @if (selectedTournamentId > 0)
+        {
+            <div class="col-md-5">
+                <label class="form-label fw-bold">Додати гравця до турніру</label>
+                <select class="form-select" @bind="playerToRegisterId">
+                    <option value="0">-- Оберіть гравця --</option>
+                    @foreach (var p in availablePlayersToRegister)
+                    {
+                        <option value="@p.Id">@p.User?.FirstName @p.User?.LastName (ELO: @p.CurrentRating.ToString("F0"))</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button class="btn btn-outline-primary w-100" @onclick="RegisterPlayerToTournament" disabled="@(playerToRegisterId == 0)">
+                    + Додати
+                </button>
+            </div>
+        }
+    </div>
+
+    @if (selectedTournamentId > 0)
+    {
+        <hr />
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+                <h6 class="mb-1">2. Автоматичне жеребкування (кругова система «кожен із кожним»)</h6>
+                <span class="text-muted small">
+                    Учасників у турнірі: <strong>@tournamentPlayers.Count</strong>.
+                    @if (tournamentPlayers.Count < 2)
+                    {
+                        <span>Додайте щонайменше 2 гравці для генерації матчів.</span>
+                    }
+                </span>
+            </div>
+            <button class="btn btn-success" @onclick="GenerateRoundRobinMatches" disabled="@(tournamentPlayers.Count < 2)">
+                Згенерувати матчі
+            </button>
+        </div>
+    }
+</div>
+
+@if (matches == null)
+{
+    <p><em>Завантаження матчів...</em></p>
+}
+else
+{
+    <table class="table table-bordered align-middle">
+        <thead>
+            <tr>
+                <th>Турнір</th>
+                <th>Гравець 1 (Білі)</th>
+                <th>Гравець 2 (Чорні)</th>
+                <th>Дата</th>
+                <th>Результат / Дії</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var m in matches)
+            {
+                <tr>
+                    <td>@m.Tournament?.Name</td>
+                    <td>@m.Player1?.User?.FirstName @m.Player1?.User?.LastName</td>
+                    <td>@m.Player2?.User?.FirstName @m.Player2?.User?.LastName</td>
+                    <td>@m.MatchDate.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>
+                        @if (m.Player1Score.HasValue)
+                        {
+                            <span class="badge bg-secondary">
+                                Завершено (@m.Player1Score : @(1.0m - m.Player1Score.Value))
+                            </span>
+                        }
+                        else
+                        {
+                            <div class="d-flex gap-2">
+                                <div class="btn-group btn-group-sm">
+                                    <button class="btn btn-outline-primary" @onclick="() => SaveResult(m.Id, 1.0m)">1 - 0</button>
+                                    <button class="btn btn-outline-warning" @onclick="() => SaveResult(m.Id, 0.5m)">½ - ½</button>
+                                    <button class="btn btn-outline-dark" @onclick="() => SaveResult(m.Id, 0.0m)">0 - 1</button>
+                                </div>
+                                <button class="btn btn-sm btn-outline-danger" @onclick="() => DeleteMatch(m.Id)">✕</button>
+                            </div>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<Match>? matches;
+    private List<Tournament> tournaments = [];
+    private List<Player> allPlayers = [];
+    private List<Player> tournamentPlayers = [];
+    private List<Player> availablePlayersToRegister = [];
+
+    private uint selectedTournamentId;
+    private uint playerToRegisterId;
+    private string? statusMessage;
+    private string? errorMessage;
+
+    protected override async Task OnInitializedAsync() => await LoadData();
+
+    private async Task LoadData()
+    {
+        using var db = await DbFactory.CreateDbContextAsync();
+        tournaments = await db.Tournaments.OrderByDescending(t => t.StartDate).ToListAsync();
+        allPlayers = await db.Players.Include(p => p.User).OrderBy(p => p.User!.LastName).ToListAsync();
+
+        matches = await db.Matches
+            .Include(m => m.Tournament)
+            .Include(m => m.Player1).ThenInclude(p => p!.User)
+            .Include(m => m.Player2).ThenInclude(p => p!.User)
+            .OrderByDescending(m => m.MatchDate)
+            .ToListAsync();
+
+        if (selectedTournamentId > 0)
+        {
+            await LoadTournamentParticipants(db);
+        }
+    }
+
+    private async Task OnTournamentChanged(ChangeEventArgs e)
+    {
+        errorMessage = null;
+        statusMessage = null;
+        selectedTournamentId = uint.TryParse(e.Value?.ToString(), out var id) ? id : 0;
+        playerToRegisterId = 0;
+
+        using var db = await DbFactory.CreateDbContextAsync();
+        await LoadTournamentParticipants(db);
+    }
+
+    private async Task LoadTournamentParticipants(AppDbContext db)
+    {
+        if (selectedTournamentId == 0)
+        {
+            tournamentPlayers = [];
+            availablePlayersToRegister = [];
+            return;
+        }
+
+        var registeredIds = await db.TournamentParticipants
+            .Where(tp => tp.TournamentId == selectedTournamentId)
+            .Select(tp => tp.PlayerId)
+            .ToListAsync();
+
+        tournamentPlayers = allPlayers.Where(p => registeredIds.Contains(p.Id)).ToList();
+        availablePlayersToRegister = allPlayers.Where(p => !registeredIds.Contains(p.Id)).ToList();
+    }
+
+    private async Task RegisterPlayerToTournament()
+    {
+        errorMessage = null;
+        statusMessage = null;
+
+        if (selectedTournamentId == 0 || playerToRegisterId == 0) return;
+
+        using var db = await DbFactory.CreateDbContextAsync();
+        bool exists = await db.TournamentParticipants
+            .AnyAsync(tp => tp.TournamentId == selectedTournamentId && tp.PlayerId == playerToRegisterId);
+
+        if (!exists)
+        {
+            db.TournamentParticipants.Add(new TournamentParticipant
+            {
+                TournamentId = selectedTournamentId,
+                PlayerId = playerToRegisterId,
+                TournamentScore = 0.0m
+            });
+            await db.SaveChangesAsync();
+            statusMessage = "Гравця успішно додано до турніру.";
+        }
+
+        playerToRegisterId = 0;
+        await LoadTournamentParticipants(db);
+    }
+
+    private async Task GenerateRoundRobinMatches()
+    {
+        errorMessage = null;
+        statusMessage = null;
+
+        if (selectedTournamentId == 0 || tournamentPlayers.Count < 2)
+        {
+            errorMessage = "У турнірі має бути щонайменше 2 гравці.";
+            return;
+        }
+
+        using var db = await DbFactory.CreateDbContextAsync();
+
+        var existingMatches = await db.Matches
+            .Where(m => m.TournamentId == selectedTournamentId)
+            .Select(m => new { m.Player1Id, m.Player2Id })
+            .ToListAsync();
+
+        var tournament = await db.Tournaments.FindAsync(selectedTournamentId);
+        var baseDate = tournament != null && tournament.StartDate > DateTime.Now
+            ? tournament.StartDate.AddHours(10)
+            : DateTime.Now;
+
+        int createdCount = 0;
+
+        for (int i = 0; i < tournamentPlayers.Count; i++)
+        {
+            for (int j = i + 1; j < tournamentPlayers.Count; j++)
+            {
+                uint p1 = tournamentPlayers[i].Id;
+                uint p2 = tournamentPlayers[j].Id;
+
+                bool pairExists = existingMatches.Any(m =>
+                    (m.Player1Id == p1 && m.Player2Id == p2) ||
+                    (m.Player1Id == p2 && m.Player2Id == p1));
+
+                if (!pairExists)
+                {
+                    db.Matches.Add(new Match
+                    {
+                        TournamentId = selectedTournamentId,
+                        Player1Id = p1,
+                        Player2Id = p2,
+                        MatchDate = baseDate.AddHours(createdCount)
+                    });
+                    createdCount++;
+                }
+            }
+        }
+
+        if (createdCount > 0)
+        {
+            await db.SaveChangesAsync();
+            statusMessage = $"Успішно згенеровано {createdCount} нових матчів за круговою системою.";
+            await LoadData();
+        }
+        else
+        {
+            statusMessage = "Усі можливі пари між поточними учасниками вже створено.";
+        }
+    }
+
+    private async Task SaveResult(uint matchId, decimal score)
+    {
+        errorMessage = null;
+        using var db = await DbFactory.CreateDbContextAsync();
+        await db.ProcessMatchResultAsync(matchId, score);
+        statusMessage = $"Результат матчу #{matchId} збережено. Рейтинги ELO та турнірні бали перераховано!";
+        await LoadData();
+    }
+
+    private async Task DeleteMatch(uint matchId)
+    {
+        using var db = await DbFactory.CreateDbContextAsync();
+        var match = await db.Matches.FindAsync(matchId);
+        if (match != null && !match.Player1Score.HasValue)
+        {
+            db.Matches.Remove(match);
+            await db.SaveChangesAsync();
+            statusMessage = $"Матч #{matchId} видалено.";
+            await LoadData();
+        }
+    }
+}

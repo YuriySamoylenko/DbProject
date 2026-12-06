@@ -1,0 +1,88 @@
+﻿@page "/register"
+@rendermode InteractiveServer
+@using System.ComponentModel.DataAnnotations
+@using ChessTournament.Data
+@using ChessTournament.Entities
+@using Microsoft.EntityFrameworkCore
+@inject IDbContextFactory<AppDbContext> DbFactory
+@inject NavigationManager Nav
+
+<h3>Реєстрація нового шахіста</h3>
+
+@if (!string.IsNullOrEmpty(errorMessage))
+{
+    <div class="alert alert-danger">@errorMessage</div>
+}
+
+<EditForm Model="model" OnValidSubmit="HandleRegister" class="card p-4" style="max-width: 450px;">
+    <DataAnnotationsValidator />
+    <div class="mb-3">
+        <label class="form-label">Ім'я</label>
+        <InputText class="form-control" @bind-Value="model.FirstName" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Прізвище</label>
+        <InputText class="form-control" @bind-Value="model.LastName" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <InputText type="email" class="form-control" @bind-Value="model.Email" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Пароль</label>
+        <InputText type="password" class="form-control" @bind-Value="model.Password" />
+    </div>
+    <button type="submit" class="btn btn-success w-100">Зареєструватися</button>
+</EditForm>
+
+@code {
+    private RegisterModel model = new();
+    private string? errorMessage;
+
+    private async Task HandleRegister()
+    {
+        using var db = await DbFactory.CreateDbContextAsync();
+
+        if (await db.UserAccounts.AnyAsync(u => u.Email == model.Email))
+        {
+            errorMessage = "Користувач з таким Email вже існує.";
+            return;
+        }
+
+        // Знаходимо роль Player (або беремо ID=3 за замовчуванням)
+        var playerRole = await db.Roles.FirstOrDefaultAsync(r => r.Name == "Player");
+        byte roleId = playerRole?.Id ?? 3;
+
+        var newUser = new UserAccount
+        {
+            RoleId = roleId,
+            Email = model.Email,
+            PasswordHash = BCrypt.Net.BCrypt.HashPassword(model.Password),
+            FirstName = model.FirstName,
+            LastName = model.LastName
+        };
+
+        db.UserAccounts.Add(newUser);
+        await db.SaveChangesAsync();
+
+        // Створюємо запис шахіста (зв'язок 1:1)
+        var newPlayer = new Player
+        {
+            UserId = newUser.Id,
+            CurrentRating = 1200.00m
+        };
+
+        db.Players.Add(newPlayer);
+        await db.SaveChangesAsync();
+
+        Nav.NavigateTo("/login");
+    }
+
+    public class RegisterModel
+    {
+        [Required] public string FirstName { get; set; } = string.Empty;
+        [Required] public string LastName { get; set; } = string.Empty;
+        [Required, EmailAddress] public string Email { get; set; } = string.Empty;
+        [Required, MinLength(6)] public string Password { get; set; } = string.Empty;
+    }
+}

@@ -1,0 +1,153 @@
+﻿@page "/"
+@rendermode InteractiveServer
+@using ChessTournament.Data
+@using ChessTournament.Entities
+@using Microsoft.AspNetCore.Components.Authorization
+@using Microsoft.EntityFrameworkCore
+@inject IDbContextFactory<AppDbContext> DbFactory
+
+<PageTitle>Шаховий турнір — Головна</PageTitle>
+
+<div class="p-4 mb-4 bg-light rounded-3 border">
+    <h1 class="display-6 fw-bold">Система управління шаховими турнірами</h1>
+    <p class="col-md-9 fs-5 text-muted mb-3">
+        Облік учасників, автоматичне жеребкування за круговою системою та перерахунок рейтингу ELO в реальному часі.
+    </p>
+    <div class="d-flex flex-wrap gap-2">
+        <a href="/tournaments" class="btn btn-primary">Переглянути турніри</a>
+        <a href="/leaderboard" class="btn btn-outline-secondary">Рейтинг гравців</a>
+        <AuthorizeView>
+            <Authorized>
+                <a href="/profile" class="btn btn-outline-success">Мій профіль</a>
+            </Authorized>
+            <NotAuthorized>
+                <a href="/login" class="btn btn-outline-dark">Увійти</a>
+            </NotAuthorized>
+        </AuthorizeView>
+    </div>
+</div>
+
+@if (isLoading)
+{
+    <p><em>Завантаження статистики...</em></p>
+}
+else
+{
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card text-center p-3 h-100">
+                <div class="text-muted small">Зареєстровано шахістів</div>
+                <div class="display-6 fw-bold text-primary">@totalPlayers</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center p-3 h-100">
+                <div class="text-muted small">Проведено та заплановано турнірів</div>
+                <div class="display-6 fw-bold text-info">@totalTournaments</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center p-3 h-100">
+                <div class="text-muted small">Зіграно партій</div>
+                <div class="display-6 fw-bold text-success">@completedMatches</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card p-3 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="mb-0">Топ-5 гравців (ELO)</h5>
+                    <a href="/leaderboard" class="small text-decoration-none">Усі гравці →</a>
+                </div>
+                @if (topPlayers.Count == 0)
+                {
+                    <p class="text-muted mb-0">Гравців ще немає.</p>
+                }
+                else
+                {
+                    <table class="table table-sm table-striped align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Гравець</th>
+                                <th class="text-end">ELO</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 0; i < topPlayers.Count; i++)
+                            {
+                                var p = topPlayers[i];
+                                <tr>
+                                    <td>@(i + 1)</td>
+                                    <td>@p.User?.FirstName @p.User?.LastName</td>
+                                    <td class="text-end"><strong>@p.CurrentRating.ToString("F0")</strong></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card p-3 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="mb-0">Останні турніри</h5>
+                    <a href="/tournaments" class="small text-decoration-none">Усі турніри →</a>
+                </div>
+                @if (recentTournaments.Count == 0)
+                {
+                    <p class="text-muted mb-0">Турнірів ще немає.</p>
+                }
+                else
+                {
+                    <div class="list-group list-group-flush">
+                        @foreach (var t in recentTournaments)
+                        {
+                            <a href="/tournaments/@t.Id" class="list-group-item list-group-item-action px-0 d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="fw-semibold">@t.Name</div>
+                                    <div class="small text-muted">@t.StartDate.ToShortDateString() – @t.EndDate.ToShortDateString()</div>
+                                </div>
+                                <span class="badge bg-info text-dark">@t.Level</span>
+                            </a>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private bool isLoading = true;
+    private int totalPlayers;
+    private int totalTournaments;
+    private int completedMatches;
+    private List<Player> topPlayers = [];
+    private List<Tournament> recentTournaments = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        using var db = await DbFactory.CreateDbContextAsync();
+
+        totalPlayers = await db.Players.CountAsync();
+        totalTournaments = await db.Tournaments.CountAsync();
+        completedMatches = await db.Matches.CountAsync(m => m.Player1Score.HasValue);
+
+        topPlayers = await db.Players
+            .Include(p => p.User)
+            .OrderByDescending(p => p.CurrentRating)
+            .Take(5)
+            .ToListAsync();
+
+        recentTournaments = await db.Tournaments
+            .OrderByDescending(t => t.StartDate)
+            .Take(5)
+            .ToListAsync();
+
+        isLoading = false;
+    }
+}

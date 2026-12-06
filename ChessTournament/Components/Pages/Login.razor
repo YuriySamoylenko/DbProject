@@ -1,0 +1,36 @@
+﻿@page "/login"
+@using Microsoft.AspNetCore.WebUtilities
+@inject NavigationManager Nav
+
+<h3>Вхід у систему</h3>
+
+@if (hasError)
+{
+    <div class="alert alert-danger">Невірний Email або пароль.</div>
+}
+
+<form method="post" action="/api/auth/login" class="card p-4" style="max-width: 400px;">
+    <AntiforgeryToken />
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Пароль</label>
+        <input type="password" name="password" class="form-control" required />
+    </div>
+    <button type="submit" class="btn btn-primary w-100">Увійти</button>
+    <div class="mt-3 text-center">
+        <a href="/register">Немає акаунту? Зареєструватися</a>
+    </div>
+</form>
+
+@code {
+    private bool hasError;
+
+    protected override void OnInitialized()
+    {
+        var uri = Nav.ToAbsoluteUri(Nav.Uri);
+        hasError = QueryHelpers.ParseQuery(uri.Query).ContainsKey("error");
+    }
+}
